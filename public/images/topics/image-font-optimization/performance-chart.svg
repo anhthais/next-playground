@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <rect width="560" height="360" rx="18" fill="#16232D"/>
+  <path d="M42 278h476M42 232h476M42 186h476M42 140h476" stroke="#29404B"/>
+  <path d="M44 268c56-8 67-67 113-62 45 5 48-76 93-70 46 6 61 32 101 20 40-12 49-64 91-64 42 0 50 18 74 3" stroke="#D9FF63" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="441" cy="92" r="7" fill="#FF765F"/>
+  <text x="42" y="55" fill="#D9FF63" font-family="Arial" font-size="14" letter-spacing="2">BYTES / TIME</text>
+  <text x="42" y="322" fill="#87A0A8" font-family="Arial" font-size="12">THE PERFORMANCE BUDGET IS A PRODUCT DECISION</text>
+</svg>

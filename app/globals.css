@@ -1,0 +1,422 @@
+@import 'tailwindcss';
+
+:root,
+html[data-theme='light'] {
+  --canvas: #f7f7f5;
+  --surface: #ffffff;
+  --surface-subtle: #f0f1ee;
+  --ink: #0b0d0e;
+  --muted: #555b5f;
+  --faint: #777d81;
+  --line: #dedfdb;
+  --line-strong: #b9bdb8;
+  --signal: #75a900;
+  --signal-soft: #e7f3ca;
+  --accent-foreground: #ffffff;
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  --canvas: #101112;
+  --surface: #17191a;
+  --surface-subtle: #202324;
+  --ink: #f2f4f0;
+  --muted: #b0b6b8;
+  --faint: #8b9396;
+  --line: #34393a;
+  --line-strong: #545b5d;
+  --signal: #9bca36;
+  --signal-soft: #26350d;
+  --accent-foreground: #ffffff;
+  color-scheme: dark;
+}
+
+:root,
+html[data-theme='light'][data-palette='indigo'] {
+  --accent: #4f5bff;
+  --accent-soft: #ebedff;
+}
+
+html[data-theme='dark'][data-palette='indigo'] {
+  --accent: #4f5bff;
+  --accent-soft: #242852;
+}
+
+html[data-theme='light'][data-palette='emerald'] {
+  --accent: #087f5b;
+  --accent-soft: #dcf5ea;
+}
+
+html[data-theme='dark'][data-palette='emerald'] {
+  --accent: #087f5b;
+  --accent-soft: #133c31;
+}
+
+html[data-theme='light'][data-palette='amber'] {
+  --accent: #9a5900;
+  --accent-soft: #fff0d5;
+}
+
+html[data-theme='dark'][data-palette='amber'] {
+  --accent: #9a5900;
+  --accent-soft: #432b0d;
+}
+
+html[data-theme='light'][data-palette='violet'] {
+  --accent: #7359d9;
+  --accent-soft: #eee9ff;
+}
+
+html[data-theme='dark'][data-palette='violet'] {
+  --accent: #7359d9;
+  --accent-soft: #30274f;
+}
+
+html[data-theme='light'][data-palette='cyan'] {
+  --accent: #087e8b;
+  --accent-soft: #dff5f7;
+}
+
+html[data-theme='dark'][data-palette='cyan'] {
+  --accent: #3cc6d0;
+  --accent-soft: #12373b;
+  --accent-foreground: #000000;
+}
+
+html[data-theme='light'][data-palette='rose'] {
+  --accent: #b4235a;
+  --accent-soft: #fbe8ef;
+}
+
+html[data-theme='dark'][data-palette='rose'] {
+  --accent: #ee6f9b;
+  --accent-soft: #451b2b;
+  --accent-foreground: #000000;
+}
+
+html[data-theme='light'][data-palette='graphite'] {
+  --accent: #4e5a66;
+  --accent-soft: #e8edf0;
+}
+
+html[data-theme='dark'][data-palette='graphite'] {
+  --accent: #b8c2cb;
+  --accent-soft: #263039;
+  --accent-foreground: #000000;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-signal: var(--signal);
+  --color-workbench: var(--workbench);
+  --color-workbench-surface: var(--workbench-surface);
+  --color-workbench-subtle: var(--workbench-subtle);
+  --color-workbench-ink: var(--workbench-ink);
+  --color-workbench-muted: var(--workbench-muted);
+  --color-workbench-faint: var(--workbench-faint);
+  --color-workbench-line: var(--workbench-line);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--canvas);
+  scroll-behavior: smooth;
+  scrollbar-color: var(--line-strong) var(--canvas);
+  scrollbar-width: thin;
+}
+
+* {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  background-color: var(--line-strong);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:root,
+html[data-theme='light'] {
+  --workbench: #f7f7f5;
+  --workbench-surface: #ffffff;
+  --workbench-subtle: #eff1ee;
+  --workbench-ink: #101214;
+  --workbench-muted: #465056;
+  --workbench-faint: #626d73;
+  --workbench-line: #d8dcda;
+}
+
+html[data-theme='dark'] {
+  --workbench: #0b0d0e;
+  --workbench-surface: #151819;
+  --workbench-subtle: #202526;
+  --workbench-ink: #f2f4f0;
+  --workbench-muted: #c5cdcf;
+  --workbench-faint: #abb5b9;
+  --workbench-line: #394042;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.precision-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 52%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 52%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
+}
+
+.runtime-core-stage {
+  position: relative;
+  display: grid;
+  min-height: 340px;
+  place-items: center;
+}
+
+.landing-hero__visual {
+  position: relative;
+  min-height: clamp(360px, 44vw, 620px);
+}
+
+.landing-hero__visual .runtime-core-stage {
+  min-height: inherit;
+}
+
+.runtime-core-stage--interactive {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.runtime-core-stage--interactive:active {
+  cursor: grabbing;
+}
+
+.runtime-core-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.runtime-core-poster {
+  position: relative;
+  width: min(72vw, 320px);
+  aspect-ratio: 1;
+}
+
+.runtime-core-poster__core,
+.runtime-core-poster__ring,
+.runtime-core-poster__node {
+  position: absolute;
+  display: block;
+}
+
+.runtime-core-poster__core {
+  top: 50%;
+  left: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  background: var(--ink);
+  box-shadow: inset 0 0 0 12px color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translate(-50%, -50%) rotate(30deg);
+}
+
+.runtime-core-poster__ring {
+  top: 50%;
+  left: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 74%, var(--line));
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+}
+
+.runtime-core-poster__ring--one {
+  width: 54%;
+  height: 20%;
+}
+
+.runtime-core-poster__ring--two {
+  width: 72%;
+  height: 32%;
+  transform: translate(-50%, -50%) rotate(50deg);
+}
+
+.runtime-core-poster__ring--three {
+  width: 92%;
+  height: 42%;
+  transform: translate(-50%, -50%) rotate(-62deg);
+}
+
+.runtime-core-poster__node {
+  width: 8px;
+  aspect-ratio: 1;
+  border: 1px solid var(--surface);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.runtime-core-poster__node--1 {
+  top: 16%;
+  left: 48%;
+}
+.runtime-core-poster__node--2 {
+  top: 28%;
+  right: 16%;
+}
+.runtime-core-poster__node--3 {
+  top: 50%;
+  right: 6%;
+}
+.runtime-core-poster__node--4 {
+  right: 20%;
+  bottom: 19%;
+}
+.runtime-core-poster__node--5 {
+  bottom: 9%;
+  left: 45%;
+}
+.runtime-core-poster__node--6 {
+  bottom: 23%;
+  left: 14%;
+}
+.runtime-core-poster__node--7 {
+  top: 50%;
+  left: 4%;
+}
+.runtime-core-poster__node--8 {
+  top: 24%;
+  left: 20%;
+}
+
+@media (min-width: 1024px) {
+  .runtime-core-stage {
+    min-height: 480px;
+  }
+
+  .runtime-core-poster {
+    width: min(36vw, 460px);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .runtime-core-poster {
+    width: min(58vw, 360px);
+  }
+}
+
+.motion-enter {
+  animation: motion-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.motion-enter--delayed {
+  animation-delay: 120ms;
+}
+
+@keyframes motion-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .motion-reveal {
+    animation: motion-reveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-range: entry 8% cover 26%;
+    animation-timeline: view();
+  }
+}
+
+@keyframes motion-reveal {
+  from {
+    opacity: 0.01;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] .notebook-code,
+details[open] .notebook-panel {
+  animation: notebook-reveal 220ms ease-out both;
+}
+
+@keyframes notebook-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
