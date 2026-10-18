@@ -1,149 +1,84 @@
 'use client';
 
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useCallback, useMemo, useSyncExternalStore } from 'react';
+
 import {
-  createCustomThemeColors,
-  defaultThemePreferences,
-  parseThemePreferences,
-  resolveTheme,
-  serializeThemePreferences,
-  THEME_STORAGE_KEY,
-  type ResolvedTheme,
-  type ThemeMode,
-  type ThemePalette,
-  type ThemePreferences,
+  type Appearance,
+  APPEARANCE_STORAGE_KEY,
+  readStoredAppearance,
+  resolveAppearance,
+  type ResolvedAppearance,
 } from './theme-contract';
 
 interface ThemeContextValue {
-  mode: ThemeMode;
-  palette: ThemePalette;
-  customAccent: string | null;
-  resolvedTheme: ResolvedTheme;
-  resetCustomAccent: () => void;
-  setCustomAccent: (color: string) => boolean;
-  setMode: (mode: ThemeMode) => void;
-  setPalette: (palette: ThemePalette) => void;
+  appearance: Appearance;
+  resolvedAppearance: ResolvedAppearance;
+  setAppearance: (appearance: Appearance) => void;
 }
 
-const ThemeContext = createContext<ThemeContextValue | null>(null);
+export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function applyDocumentTheme(preferences: ThemePreferences, systemPrefersDark: boolean): ResolvedTheme {
-  const resolvedTheme = resolveTheme(preferences.mode, systemPrefersDark);
-  const root = document.documentElement;
+const appearanceChangeEvent = 'northstar:appearance-change';
+const serverSnapshot = 'system|light';
 
-  root.dataset.theme = resolvedTheme;
-  root.dataset.themeMode = preferences.mode;
-  root.dataset.palette = preferences.palette;
-  root.style.colorScheme = resolvedTheme;
-
-  if (preferences.palette === 'custom' && preferences.custom) {
-    const colors = preferences.custom[resolvedTheme];
-
-    root.style.setProperty('--accent', colors.accent);
-    root.style.setProperty('--accent-foreground', colors.foreground);
-    root.style.setProperty('--accent-soft', `color-mix(in srgb, ${colors.accent} 14%, var(--canvas))`);
-  } else {
-    root.style.removeProperty('--accent');
-    root.style.removeProperty('--accent-foreground');
-    root.style.removeProperty('--accent-soft');
-  }
-
-  return resolvedTheme;
+function prefersDarkAppearance(): boolean {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-function readStoredThemePreferences(): ThemePreferences {
-  if (typeof window === 'undefined') return defaultThemePreferences;
-
+function readAppearance(): Appearance {
   try {
-    return parseThemePreferences(window.localStorage.getItem(THEME_STORAGE_KEY));
+    return readStoredAppearance(window.localStorage.getItem(APPEARANCE_STORAGE_KEY));
   } catch {
-    return defaultThemePreferences;
+    return 'system';
   }
 }
 
-function readSystemPreference(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+function getSnapshot(): string {
+  const appearance = readAppearance();
+  const resolved = resolveAppearance(appearance, prefersDarkAppearance());
+
+  return `${appearance}|${resolved}`;
 }
 
-interface ThemeProviderProps {
-  children: ReactNode;
+function applyDocumentAppearance(appearance: Appearance) {
+  document.documentElement.dataset.theme = resolveAppearance(appearance, prefersDarkAppearance());
 }
 
-export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [preferences, setPreferences] = useState<ThemePreferences>(readStoredThemePreferences);
-  const [systemPrefersDark, setSystemPrefersDark] = useState(readSystemPreference);
-  const resolvedTheme = resolveTheme(preferences.mode, systemPrefersDark);
+function subscribe(onStoreChange: () => void) {
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const synchronizeAppearance = () => {
+    applyDocumentAppearance(readAppearance());
+    onStoreChange();
+  };
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    if (preferences.mode !== 'system') return;
+  window.addEventListener(appearanceChangeEvent, synchronizeAppearance);
+  window.addEventListener('storage', synchronizeAppearance);
+  mediaQuery.addEventListener('change', synchronizeAppearance);
 
-    const updateSystemPreference = () => setSystemPrefersDark(mediaQuery.matches);
+  return () => {
+    window.removeEventListener(appearanceChangeEvent, synchronizeAppearance);
+    window.removeEventListener('storage', synchronizeAppearance);
+    mediaQuery.removeEventListener('change', synchronizeAppearance);
+  };
+}
 
-    mediaQuery.addEventListener('change', updateSystemPreference);
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot);
+  const [appearance, resolvedAppearance] = snapshot.split('|') as [Appearance, ResolvedAppearance];
 
-    return () => mediaQuery.removeEventListener('change', updateSystemPreference);
-  }, [preferences.mode]);
-
-  useEffect(() => {
-    applyDocumentTheme(preferences, systemPrefersDark);
-
+  const setAppearance = useCallback((nextAppearance: Appearance) => {
     try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, serializeThemePreferences(preferences));
+      window.localStorage.setItem(APPEARANCE_STORAGE_KEY, nextAppearance);
     } catch {}
-  }, [preferences, systemPrefersDark]);
 
-  const setMode = useCallback((mode: ThemeMode) => {
-    setPreferences((current) => ({ ...current, mode }));
+    applyDocumentAppearance(nextAppearance);
+    window.dispatchEvent(new Event(appearanceChangeEvent));
   }, []);
 
-  const setPalette = useCallback((palette: ThemePalette) => {
-    setPreferences((current) => {
-      if (palette !== 'custom') return { ...current, palette };
-
-      const custom = current.custom ?? createCustomThemeColors('#4F5BFF');
-
-      return custom ? { ...current, custom, palette } : current;
-    });
-  }, []);
-
-  const setCustomAccent = useCallback((color: string) => {
-    const custom = createCustomThemeColors(color);
-    if (custom === null) return false;
-
-    setPreferences((current) => ({ ...current, custom, palette: 'custom' }));
-
-    return true;
-  }, []);
-
-  const resetCustomAccent = useCallback(() => {
-    setPreferences((current) => ({ ...current, custom: undefined, palette: 'indigo' }));
-  }, []);
-
-  return (
-    <ThemeContext.Provider
-      value={{
-        mode: preferences.mode,
-        palette: preferences.palette,
-        customAccent: preferences.custom?.source ?? null,
-        resolvedTheme,
-        resetCustomAccent,
-        setCustomAccent,
-        setMode,
-        setPalette,
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
+  const value = useMemo(
+    () => ({ appearance, resolvedAppearance, setAppearance }),
+    [appearance, resolvedAppearance, setAppearance],
   );
-}
 
-export function useTheme() {
-  const context = useContext(ThemeContext);
-
-  if (context === null) {
-    throw new Error('useTheme must be used within ThemeProvider.');
-  }
-
-  return context;
+  return <ThemeContext value={value}>{children}</ThemeContext>;
 }

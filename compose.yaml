@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: northstar
+      POSTGRES_PASSWORD: northstar
+      POSTGRES_USER: northstar
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U northstar -d northstar']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - '5432:5432'
+    volumes:
+      - northstar_postgres_data:/var/lib/postgresql/data
+
+  migrate:
+    build:
+      context: .
+      target: migrator
+    environment: &app-environment
+      APP_URL: http://localhost:${APP_PORT:-3000}
+      APP_VERSION: ${APP_VERSION:-0.1.0-local}
+      CATALOG_WEBHOOK_SECRET: ${CATALOG_WEBHOOK_SECRET:-local-webhook-secret-change-before-production}
+      DATABASE_URL: postgresql://northstar:northstar@db:5432/northstar
+      DRAFT_MODE_SECRET: ${DRAFT_MODE_SECRET:-local-draft-secret-change-before-production}
+      LABS_ENABLED: ${LABS_ENABLED:-1}
+      SESSION_SECRET: ${SESSION_SECRET:-local-session-secret-change-before-production}
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ['tools']
+
+  app:
+    build:
+      context: .
+      target: runner
+      args:
+        APP_VERSION: ${APP_VERSION:-0.1.0-local}
+        BUILD_DATABASE_URL: ${BUILD_DATABASE_URL:-postgresql://northstar:northstar@host.docker.internal:5432/northstar}
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q -O - http://127.0.0.1:3000/api/health >/dev/null || exit 1']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    ports:
+      - '${APP_PORT:-3000}:3000'
+    restart: unless-stopped
+
+volumes:
+  northstar_postgres_data:

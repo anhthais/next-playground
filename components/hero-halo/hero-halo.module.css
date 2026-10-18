@@ -1,0 +1,17 @@
+.halo {
+  position: absolute;
+  inset: -3rem auto auto 10%;
+  z-index: 0;
+  width: min(35rem, 85vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hero-halo) 0%, transparent 68%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo {
+    will-change: auto;
+  }
+}

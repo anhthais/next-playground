@@ -1,0 +1,201 @@
+.outer {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 5.75rem;
+  padding-block: 0.5rem;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 4.75rem;
+  padding: 0.65rem clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  background: transparent;
+  transform-origin: top center;
+  transition:
+    min-height 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    padding 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 260ms ease;
+}
+
+.bar[data-mode='top'] {
+  transform: scaleX(1);
+}
+
+.bar[data-mode='expanded'],
+.bar[data-mode='compact'] {
+  border-color: color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--acrylic-surface) 88%, transparent);
+  box-shadow: 0 0.6rem 1.8rem rgb(var(--shadow) / 0.08);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.bar[data-mode='expanded'] {
+  transform: scaleX(0.985);
+}
+
+.bar[data-mode='compact'] {
+  min-height: 3.7rem;
+  padding-block: 0.35rem;
+  transform: scaleX(0.92);
+  box-shadow: 0 0.5rem 1.3rem rgb(var(--shadow) / 0.06);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8rem;
+}
+
+.desktopNav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.15rem, 0.8vw, 0.6rem);
+  min-width: 0;
+}
+
+.desktopNav a,
+.drawerNav a {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.desktopNav a {
+  border-radius: 999px;
+  padding: 0.5rem clamp(0.6rem, 1vw, 0.9rem);
+  white-space: nowrap;
+}
+
+.desktopNav a:hover,
+.drawerNav a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.desktopNav .active,
+.drawerNav .active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.menuButton {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.drawer {
+  width: min(22rem, 88vw);
+  padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom)) 1.25rem;
+  background: var(--acrylic-surface);
+  backdrop-filter: blur(20px);
+}
+
+.drawerNav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.drawerNav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  border-radius: 0.75rem;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+}
+
+.fallbackNav {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .outer {
+    min-height: 5rem;
+  }
+  .bar {
+    min-height: 4rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .desktopNav {
+    display: none;
+  }
+  .menuButton {
+    display: grid;
+  }
+  .fallbackNav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .desktopNav a,
+  .drawerNav a {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar,
+  .drawer {
+    backdrop-filter: none;
+  }
+
+  .bar[data-mode='expanded'],
+  .bar[data-mode='compact'] {
+    background: var(--surface);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .bar[data-mode='expanded'],
+  .bar[data-mode='compact'],
+  .drawer {
+    background: var(--surface);
+  }
+}

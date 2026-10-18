@@ -1,0 +1,39 @@
+import type { RenderEvidence } from '../evidence';
+
+export function EvidencePanel({ evidence }: { evidence: RenderEvidence }) {
+  return (
+    <section className="evidence-panel">
+      <h2>Server evidence</h2>
+      <dl>
+        <div>
+          <dt>Request</dt>
+          <dd>{evidence.requestId}</dd>
+        </div>
+        <div>
+          <dt>Shell</dt>
+          <dd>{evidence.shellAt}</dd>
+        </div>
+        {evidence.reviewsAt ? (
+          <div>
+            <dt>Reviews</dt>
+            <dd>{evidence.reviewsAt}</dd>
+          </div>
+        ) : null}
+        {evidence.recommendationsAt ? (
+          <div>
+            <dt>Recommendations</dt>
+            <dd>{evidence.recommendationsAt}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>Scenario</dt>
+          <dd>{evidence.scenario ?? 'normal'}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>{evidence.status}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}

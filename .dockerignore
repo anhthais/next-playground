@@ -1,0 +1,13 @@
+.git
+.next
+.env
+.env.*
+!.env.example
+.superpowers
+docs/plans
+docs/specs
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+coverage
+*.local

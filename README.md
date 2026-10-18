@@ -1,105 +1,85 @@
-# Next.js Playground
+# Northstar Commerce Systems Lab
 
-A production-shaped study repo for learning modern Next.js through isolated,
-runnable topics.
+Northstar is a production-shaped Next.js 16 commerce application for studying framework behavior through real product flows. The desk-tools storefront is intentionally small; the implementation surface is not. It covers Server Components, Cache Components, streaming, URL search, intercepted and parallel routes, Server Actions, transactional checkout, authorization, metadata, instrumentation, signed webhooks, and standalone Docker operations.
 
-The interface follows the documented
-[Precision Editorial design system](./docs/design-system.md). New routes should
-reuse its semantic tokens and shared primitives before introducing local visual
-patterns.
+## Architecture
 
-Users can choose `System`, `Light`, or `Dark` appearance and pair it with an
-Indigo, Emerald, Amber, Violet, Cyan, Rose, Graphite, or a custom accent
-palette. The zero-dependency theme system stores preferences locally and
-applies them before hydration without making routes user-specific.
+- `app/(storefront)` composes public catalog, search, product, cart, and checkout routes.
+- `app/(account)` proves authenticated layouts, parallel slots, and owned-order access.
+- `app/(studio)` is the admin mutation surface.
+- `features/*` owns domain repositories, actions, render models, and UI.
+- `lib/db` owns Drizzle schema, client, migrations, and development seed.
+- `lib/observability` owns request correlation, structured logs, readiness, and bounded runtime events.
+- `app/labs` exposes executable evidence from the production paths instead of duplicate demos.
+- `components/ui` contains direct shadcn React Aria primitives; reusable product compositions live in named component folders and route-specific UI lives beside its page in `_components`.
 
-## Routes
+See [architecture](docs/architecture.md), [data and cache ownership](docs/data-and-cache-ownership.md), and [lab authoring](docs/labs/authoring.md).
 
-- `/` — topic catalog.
-- `/topics/<slug>` — one explicit route for each learning topic.
+## Prerequisites
 
-Current topics:
+- Node.js 22+
+- pnpm 12.3.4 through Corepack
+- Docker with Compose
 
-- `/topics/image-font-optimization` — image geometry, responsive delivery, and
-  font loading.
-- `/topics/data-fetching` — server-first resource contracts, cache decisions,
-  and request concurrency.
-- `/topics/streaming` — rendering boundaries, user-perceived loading, and an
-  executable Boundary Planner for shell, streamed, and isolated-error regions.
-- `/topics/search-pagination` — normalized URL state, search contracts, and
-  cursor-aware pagination.
-- `/topics/data-mutations` — validated server writes, idempotency, optimistic
-  state, and recoverable failures.
-- `/topics/caching` — cache-layer ownership, freshness contracts, and targeted
-  invalidation.
-- `/topics/seo` — metadata, canonical identity, indexability, structured data,
-  and crawl control.
+## Local development
 
-Every topic is an executable lesson: change the controls, inspect the browser
-behavior, and then read the colocated implementation and production notes.
-
-Each topic follows a stable learning flow: hero, principles, mental model,
-interactive notebook, production patterns, and ship checklist. See the
-[canonical topic anatomy](./docs/design-system.md#canonical-topic-anatomy)
-before adding a route.
-
-## Project structure
-
-```text
-app/
-  _components/           Root-route private components
-  _lib/                  Topic registry and root-route types
-  topics/<slug>/         Explicit topic route
-    _components/         Components owned by that topic
-    _lib/                Topic content, constants, and types
-components/ui/           UI shared by multiple routes
-docs/topics/             Concept notes and exercises
-public/images/topics/    Topic-owned static assets
-```
-
-An underscore-prefixed folder is a private implementation detail and does not
-create a URL segment. Keep route files focused on metadata and page composition.
-
-## Contributing notes
-
-- Keep the landing Runtime Core inside `app/_components/runtime-core`; load
-  Three.js/R3F only through its dynamic client boundary.
-- Keep routes server-first, topic code colocated, and styling on semantic theme
-  tokens.
-- Use shared `InteractiveNotebook`, `CodeBlock`, and `CodeExample` primitives;
-  never add route-local color overrides for their internals.
-- Use readable multi-line JSX and run `pnpm format`, `pnpm lint`,
-  `pnpm exec tsc --noEmit`, and `pnpm build` before handoff.
-
-## Add a topic
-
-1. Add its typed navigation entry to `app/_lib/topic-registry.ts`.
-2. Create `app/topics/<slug>/page.tsx` with route-specific metadata.
-3. Keep topic-only components and data under that route's `_components` and
-   `_lib` folders.
-4. Place static assets under `public/images/topics/<slug>`.
-5. Add the deep-dive guide under `docs/topics/<slug>.md`.
-6. Move code into `components/ui` or another shared module only after multiple
-   routes consume it.
-7. Review `docs/design-system.md` and verify the theme checklist.
-8. Preserve the canonical topic anatomy; add a new primitive only when it has
-   genuine reuse across topics.
-
-## Development
-
-```bash
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+docker compose up -d --wait db
+pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Use the landing-page identity controls to switch between the seeded shopper and admin. The shopper owns cart, checkout, and order flows; the admin owns Studio and persisted operations evidence.
 
-## Quality checks
+Set `LABS_ENABLED=1` to enable allowlisted failure scenarios and operations evidence. Keep it disabled outside controlled environments.
 
-```bash
+## Main routes
+
+| Route                              | Purpose                                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `/`, `/search`, `/products/[slug]` | Public catalog, URL-owned search, streamed product detail               |
+| `/cart`, `/checkout`, `/orders`    | Persistent cart, transactional checkout, owned orders                   |
+| `/account`                         | Authenticated shell with independent activity and order slots           |
+| `/studio`                          | Admin product and inventory mutation surface                            |
+| `/labs`                            | Rendering, caching, mutations, routing, lifecycle, and runtime evidence |
+| `/api/health`, `/api/ready`        | Liveness and PostgreSQL readiness                                       |
+| `/api/webhooks/catalog`            | Raw-body signed catalog invalidation webhook                            |
+
+## Database lifecycle
+
+`pnpm db:migrate` applies checked-in SQL migrations. `pnpm db:seed` is development-only. Releases use the idempotent `pnpm release:migrate` command explicitly; the web process never migrates or seeds on startup.
+
+## Standalone Docker
+
+```sh
+docker compose up -d --wait db
+docker compose --profile tools run --rm migrate
+docker compose up -d --build --wait app
+```
+
+The application image runs `.next/standalone/server.js` as UID 1001. Product paths are enumerated during build, so CI must provide a reachable, read-only `BUILD_DATABASE_URL`. See [Docker operations](docs/operations/docker.md) and [health/readiness](docs/operations/health-and-readiness.md).
+
+## Quality commands
+
+```sh
+pnpm format
+pnpm format:check
 pnpm lint
 pnpm exec tsc --noEmit
+pnpm exec tsx --test tests/*.test.ts
 pnpm build
 ```
 
-Use readable, multi-line JSX. Prettier and ESLint are integrated into the
-project checks, so run `pnpm format` before `pnpm check`.
+Focused contract and source-boundary tests use the Node test runner through `tsx`. Verification also uses static gates plus HTTP, database, log, browser, and container probes recorded under `docs/verification`.
+
+## Contribution conventions
+
+Keep Server Components as the default and introduce client boundaries only for interaction. Keep JSX and control flow readable across multiple lines, let ESLint sort imports, and add comments only for critical invariants such as authorization, locking, idempotency, cache invalidation, signature verification, or data redaction. New code must use semantic theme tokens and must not log secrets, cookies, addresses, raw payloads, or database URLs.
+
+## Non-goals
+
+Northstar does not include payments, tax/shipping integrations, a hosted telemetry vendor, Redis, a distributed cache handler, Kubernetes, autoscaling, or a production secret manager. The default Next cache remains process-local and is documented as a single-instance limitation.
