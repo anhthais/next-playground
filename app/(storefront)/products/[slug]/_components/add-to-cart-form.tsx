@@ -5,21 +5,19 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { CartClientError, useAddCartItem } from '@/features/cart/query-client';
+import { useAddCartItem } from '@/features/cart/query-client';
 
 export function AddToCartForm({ productId, disabled }: { productId: string; disabled: boolean }) {
   const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const add = useAddCartItem();
-  const error = add.error instanceof CartClientError ? add.error : null;
 
   return (
-    <div className="grid gap-3">
+    <div>
       <form
         className="flex flex-wrap items-center gap-3"
         onSubmit={(event) => {
@@ -63,12 +61,6 @@ export function AddToCartForm({ productId, disabled }: { productId: string; disa
           </Button>
         </ButtonGroup>
       </form>
-      {error ? (
-        <Alert variant="destructive">
-          <AlertTitle>Could not add this item</AlertTitle>
-          <AlertDescription>{error.message}</AlertDescription>
-        </Alert>
-      ) : null}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react';
 
-import { ActionFeedback } from '@/components/action-feedback/action-feedback';
+import { useActionToast } from '@/components/action-toast/use-action-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,6 +12,14 @@ import { initialStudioActionState, type StudioProduct } from '../types';
 
 export function InventoryEditor({ product }: { product: StudioProduct }) {
   const [state, action, pending] = useActionState(updateInventoryAction, initialStudioActionState);
+  useActionToast({
+    id: `inventory:${product.id}`,
+    pending,
+    status: state.status,
+    message: state.message,
+    pendingMessage: 'Saving inventory…',
+    successMessage: 'Inventory saved.',
+  });
   return (
     <form
       action={action}
@@ -46,11 +54,6 @@ export function InventoryEditor({ product }: { product: StudioProduct }) {
       >
         Save inventory
       </Button>
-      <ActionFeedback
-        key={`${state.status}:${state.message ?? ''}`}
-        message={pending ? 'Saving inventory…' : state.message}
-        status={pending ? 'pending' : state.status}
-      />
     </form>
   );
 }

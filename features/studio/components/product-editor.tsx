@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react';
 
-import { ActionFeedback } from '@/components/action-feedback/action-feedback';
+import { useActionToast } from '@/components/action-toast/use-action-toast';
 import { Button } from '@/components/ui/button';
 import { FieldError } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -21,6 +21,14 @@ const statusOptions = [
 
 export function ProductEditor({ product }: { product: StudioProduct }) {
   const [state, action, pending] = useActionState(updateProductAction, initialStudioActionState);
+  useActionToast({
+    id: `product:${product.id}`,
+    pending,
+    status: state.status,
+    message: state.message,
+    pendingMessage: 'Saving product…',
+    successMessage: 'Product saved.',
+  });
   return (
     <div className="studio-editor-column">
       <form
@@ -98,11 +106,6 @@ export function ProductEditor({ product }: { product: StudioProduct }) {
         >
           Save product
         </Button>
-        <ActionFeedback
-          key={`${state.status}:${state.message ?? ''}`}
-          message={pending ? 'Saving product…' : state.message}
-          status={pending ? 'pending' : state.status}
-        />
       </form>
       <form
         action={enableProductPreviewAction}

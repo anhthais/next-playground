@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect } from 'react';
 
-import { ActionFeedback } from '@/components/action-feedback/action-feedback';
+import { useActionToast } from '@/components/action-toast/use-action-toast';
 import { Button } from '@/components/ui/button';
 import { FieldError } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -16,19 +16,19 @@ import type { CheckoutResult } from '../types';
 export function CheckoutForm({ idempotencyKey }: { idempotencyKey: string }) {
   const [state, action, pending] = useActionState(checkoutAction, null as CheckoutResult | null);
   const router = useRouter();
+  useActionToast({
+    id: 'checkout',
+    pending,
+    status: state?.status,
+    message: state && 'message' in state ? state.message : undefined,
+    pendingMessage: 'Placing order…',
+    successMessage: 'Order created. Opening confirmation…',
+  });
   useEffect(() => {
     if (state?.status === 'success') {
       router.replace(`/checkout/success/${state.orderId}`);
     }
   }, [router, state]);
-  if (state?.status === 'success') {
-    return (
-      <ActionFeedback
-        message="Order created. Opening confirmation…"
-        status="success"
-      />
-    );
-  }
   return (
     <form
       action={action}
@@ -74,11 +74,6 @@ export function CheckoutForm({ idempotencyKey }: { idempotencyKey: string }) {
       >
         {pending ? 'Placing order…' : 'Place order'}
       </Button>
-      <ActionFeedback
-        key={`${state?.status ?? 'idle'}:${state?.message ?? ''}`}
-        message={pending ? 'Placing order…' : state?.message}
-        status={pending ? 'pending' : (state?.status ?? 'idle')}
-      />
     </form>
   );
 }
