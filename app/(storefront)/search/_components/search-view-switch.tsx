@@ -1,9 +1,8 @@
 import Link from 'next/link';
 
+import { serializeCatalogSearch } from '@/features/catalog/search-params';
+import type { CatalogSearch, CatalogView } from '@/features/catalog/types';
 import { cn } from '@/lib/utils';
-
-import { serializeCatalogSearch } from '../search-params';
-import type { CatalogSearch, CatalogView } from '../types';
 
 export function SearchViewSwitch({ search }: { search: CatalogSearch }) {
   return (
@@ -28,9 +27,7 @@ export function SearchViewSwitch({ search }: { search: CatalogSearch }) {
               aria-current={isActive ? 'true' : undefined}
               className={cn(
                 'inline-flex items-center justify-center rounded-md px-3 py-1 text-xs font-medium transition-all',
-                isActive
-                  ? 'bg-background text-foreground shadow-sm'
-                  : 'hover:text-foreground'
+                isActive ? 'bg-background text-foreground shadow-sm' : 'hover:text-foreground',
               )}
               href={`/search?${parameters.toString()}#search-results`}
               key={view}

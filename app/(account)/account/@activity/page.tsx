@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { ActivityFeed } from '@/features/account/components/activity-feed';
+import { ActivityFeed } from '@/app/(account)/account/@activity/_components/activity-feed';
 import { getAccountActivity } from '@/features/account/repository';
 import { requireViewer } from '@/lib/auth/dal';
 

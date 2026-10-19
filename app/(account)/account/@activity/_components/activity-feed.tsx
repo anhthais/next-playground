@@ -2,8 +2,7 @@ import Link from 'next/link';
 
 import { buttonVariants } from '@/components/button/button-variants';
 import { StatePanel } from '@/components/state-panel/state-panel';
-
-import type { ActivityItem } from '../repository';
+import type { ActivityItem } from '@/features/account/repository';
 
 export function ActivityFeed({ activity }: { activity: readonly ActivityItem[] }) {
   return (

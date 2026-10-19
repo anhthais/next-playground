@@ -1,4 +1,4 @@
-import type { ProductDetail } from '../types';
+import type { ProductDetail } from '@/features/catalog/types';
 
 interface ProductJsonLdValue {
   '@context': 'https://schema.org';

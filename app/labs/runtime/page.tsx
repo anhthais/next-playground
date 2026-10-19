@@ -1,4 +1,4 @@
-import { RuntimeStatus } from '@/features/labs/components/runtime-status';
+import { RuntimeStatus } from '@/app/labs/runtime/_components/runtime-status';
 import { getRuntimeStatus } from '@/features/labs/request-lifecycle';
 import { requireRole } from '@/lib/auth/dal';
 import { serverEnv } from '@/lib/env/server';

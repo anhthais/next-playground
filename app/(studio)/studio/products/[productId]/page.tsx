@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
-import { InventoryEditor } from '@/features/studio/components/inventory-editor';
-import { ProductEditor } from '@/features/studio/components/product-editor';
+import { InventoryEditor } from '@/app/(studio)/studio/products/[productId]/_components/inventory-editor';
+import { ProductEditor } from '@/app/(studio)/studio/products/[productId]/_components/product-editor';
 import { getStudioProduct } from '@/features/studio/repository';
 import { requireRole } from '@/lib/auth/dal';
 

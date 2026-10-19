@@ -1,6 +1,5 @@
 import { Price } from '@/components/price/price';
-
-import type { OrderDetail as OrderDetailModel } from '../types';
+import type { OrderDetail as OrderDetailModel } from '@/features/orders/types';
 
 export function OrderDetail({ order }: { order: OrderDetailModel }) {
   return (

@@ -1,4 +1,4 @@
-import type { RenderEvidence } from '../evidence';
+import type { RenderEvidence } from '@/features/labs/evidence';
 
 export function EvidencePanel({ evidence }: { evidence: RenderEvidence }) {
   return (

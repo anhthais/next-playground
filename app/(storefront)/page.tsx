@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 
+import { CatalogHome } from '@/app/(storefront)/_components/catalog-home';
 import { Skeleton } from '@/components/ui/skeleton';
-import { CatalogHome } from '@/features/catalog/components/catalog-home';
 
 export default function HomePage() {
   return (

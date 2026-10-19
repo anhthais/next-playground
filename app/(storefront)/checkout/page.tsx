@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { CheckoutForm } from '@/app/(storefront)/checkout/_components/checkout-form';
+import { CheckoutSummary } from '@/app/(storefront)/checkout/_components/checkout-summary';
 import { getCartView } from '@/features/cart/repository';
-import { CheckoutForm } from '@/features/checkout/components/checkout-form';
-import { CheckoutSummary } from '@/features/checkout/components/checkout-summary';
 import { verifySession } from '@/lib/auth/dal';
 
 import { CheckoutPageSkeleton } from './_components/checkout-page-skeleton';

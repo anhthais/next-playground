@@ -2,8 +2,8 @@
 
 import { cookies } from 'next/headers';
 
-import { type LabScenario, labScenarioCookie, labScenarios } from '@/features/labs/scenario';
 import { serverEnv } from '@/lib/env/server';
+import { type LabScenario, labScenarioCookie, labScenarios } from '@/lib/labs/scenario';
 
 export async function setLabScenario(formData: FormData) {
   if (!serverEnv.LABS_ENABLED) {

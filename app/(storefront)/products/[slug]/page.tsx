@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cache, Suspense } from 'react';
 
+import { ProductDetail } from '@/app/(storefront)/products/[slug]/_components/product-detail';
+import { ProductJsonLd } from '@/app/(storefront)/products/[slug]/_components/product-json-ld';
+import { ProductRecommendations } from '@/app/(storefront)/products/[slug]/_components/product-recommendations';
+import { ProductReviews } from '@/app/(storefront)/products/[slug]/_components/product-reviews';
+import { RegionError } from '@/components/region-error/region-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getPublishedProductBySlug, listPublishedProductSlugs } from '@/features/catalog/cache';
-import { ProductDetail } from '@/features/catalog/components/product-detail';
-import { ProductJsonLd } from '@/features/catalog/components/product-json-ld';
-import { ProductRecommendations } from '@/features/catalog/components/product-recommendations';
-import { ProductReviews } from '@/features/catalog/components/product-reviews';
-import { RegionError } from '@/features/catalog/components/region-error';
 import { buildProductMetadata } from '@/features/catalog/metadata';
 import { resolveProductForRequest } from '@/features/catalog/preview';
 import { RoutingProbe } from '@/features/labs/components/routing-probe';

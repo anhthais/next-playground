@@ -9,9 +9,8 @@ import { FieldError } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-
-import { checkoutAction } from '../actions';
-import type { CheckoutResult } from '../types';
+import { checkoutAction } from '@/features/checkout/actions';
+import type { CheckoutResult } from '@/features/checkout/types';
 
 export function CheckoutForm({ idempotencyKey }: { idempotencyKey: string }) {
   const [state, action, pending] = useActionState(checkoutAction, null as CheckoutResult | null);

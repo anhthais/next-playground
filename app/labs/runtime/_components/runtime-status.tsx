@@ -1,4 +1,4 @@
-import type { RuntimeStatus as RuntimeStatusModel } from '../request-lifecycle';
+import type { RuntimeStatus as RuntimeStatusModel } from '@/features/labs/request-lifecycle';
 
 export function RuntimeStatus({ status }: { status: RuntimeStatusModel }) {
   return (

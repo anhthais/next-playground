@@ -6,9 +6,8 @@ import { useActionToast } from '@/components/action-toast/use-action-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-
-import { updateInventoryAction } from '../actions';
-import { initialStudioActionState, type StudioProduct } from '../types';
+import { updateInventoryAction } from '@/features/studio/actions';
+import { initialStudioActionState, type StudioProduct } from '@/features/studio/types';
 
 export function InventoryEditor({ product }: { product: StudioProduct }) {
   const [state, action, pending] = useActionState(updateInventoryAction, initialStudioActionState);

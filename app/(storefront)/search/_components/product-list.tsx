@@ -2,11 +2,11 @@ import Link from 'next/link';
 
 import { buttonVariants } from '@/components/button/button-variants';
 import { Price } from '@/components/price/price';
+import { ProductMedia } from '@/features/catalog/components/product-media';
+import { StockStatus } from '@/features/catalog/components/stock-status';
+import type { ProductCardModel } from '@/features/catalog/types';
 
-import type { ProductCardModel } from '../types';
 import styles from './product-list.module.css';
-import { ProductMedia } from './product-media';
-import { StockStatus } from './stock-status';
 
 export function ProductList({ products }: { products: readonly ProductCardModel[] }) {
   return (

@@ -1,4 +1,4 @@
-import type { AccountOverview as AccountOverviewModel } from '../repository';
+import type { AccountOverview as AccountOverviewModel } from '@/features/account/repository';
 
 export function AccountOverview({ overview }: { overview: AccountOverviewModel }) {
   return (

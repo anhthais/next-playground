@@ -1,8 +1,7 @@
 import { Price } from '@/components/price/price';
-
-import type { ProductDetail as ProductDetailModel } from '../types';
-import { ProductMedia } from './product-media';
-import { StockStatus } from './stock-status';
+import { ProductMedia } from '@/features/catalog/components/product-media';
+import { StockStatus } from '@/features/catalog/components/stock-status';
+import type { ProductDetail as ProductDetailModel } from '@/features/catalog/types';
 
 export function ProductDetail({ product }: { product: ProductDetailModel }) {
   return (

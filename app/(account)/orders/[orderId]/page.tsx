@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
-import { OrderDetail } from '@/features/orders/components/order-detail';
+import { OrderDetail } from '@/app/(account)/orders/[orderId]/_components/order-detail';
 import { getOrderForViewer } from '@/features/orders/repository';
 import { requireViewer } from '@/lib/auth/dal';
 

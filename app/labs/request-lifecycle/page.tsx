@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 import { Suspense } from 'react';
 
-import { RequestTimeline } from '@/features/labs/components/request-timeline';
+import { RequestTimeline } from '@/app/labs/request-lifecycle/_components/request-timeline';
 import { getRequestTimeline } from '@/features/labs/request-lifecycle';
 import { requireRole } from '@/lib/auth/dal';
 import { serverEnv } from '@/lib/env/server';

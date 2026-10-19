@@ -1,9 +1,8 @@
 import 'server-only';
 
 import { getProductReviews, getRecommendations } from '@/features/catalog/cache';
+import { applyLabScenario, readLabScenario } from '@/lib/labs/scenario';
 import { getRequestContext } from '@/lib/observability/context';
-
-import { applyLabScenario, readLabScenario } from './scenario';
 
 export interface RenderEvidence {
   requestId: string;

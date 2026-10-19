@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { parseCatalogSearch } from '@/features/catalog/search-params';
 
-import { parseCatalogSearch } from '../search-params';
 import { SearchControls } from './search-controls';
 
 type SearchParams = Record<string, string | string[] | undefined>;

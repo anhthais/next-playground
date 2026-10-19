@@ -1,7 +1,7 @@
 const defaultFiles = [
   'features/catalog/cache.ts — public cached reads',
-  'features/labs/scenario.ts — allowlisted fault injection',
-  'features/catalog/components/product-*.tsx — streamed regions',
+  'lib/labs/scenario.ts — allowlisted fault injection',
+  'app/(storefront)/products/[slug]/_components — streamed regions',
 ];
 
 export function ImplementationMap({ files = defaultFiles }: { files?: readonly string[] }) {

@@ -1,8 +1,7 @@
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
-
-import type { CatalogSearch, CatalogSort } from '../types';
+import type { CatalogSearch, CatalogSort } from '@/features/catalog/types';
 
 const sortOptions: Array<{ value: CatalogSort; label: string }> = [
   { value: 'featured', label: 'Featured' },

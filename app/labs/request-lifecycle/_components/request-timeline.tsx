@@ -1,4 +1,4 @@
-import type { RuntimeEventView } from '../request-lifecycle';
+import type { RuntimeEventView } from '@/features/labs/request-lifecycle';
 
 export function RequestTimeline({ events }: { events: readonly RuntimeEventView[] }) {
   if (events.length === 0) {

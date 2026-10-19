@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { AccountOverview } from '@/features/account/components/account-overview';
+import { AccountOverview } from '@/app/(account)/account/_components/account-overview';
 import { getAccountOverview } from '@/features/account/repository';
 import { requireViewer } from '@/lib/auth/dal';
 

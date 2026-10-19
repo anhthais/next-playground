@@ -3,9 +3,8 @@ import Link from 'next/link';
 
 import { buttonVariants } from '@/components/button/button-variants';
 import { HeroHalo } from '@/components/hero-halo/hero-halo';
-
-import { listFeaturedProducts } from '../cache';
-import { ProductGrid } from './product-grid';
+import { listFeaturedProducts } from '@/features/catalog/cache';
+import { ProductGrid } from '@/features/catalog/components/product-grid';
 
 export async function CatalogHome() {
   await io();

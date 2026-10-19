@@ -2,10 +2,13 @@ import Link from 'next/link';
 
 import { buttonVariants } from '@/components/button/button-variants';
 import { Pagination, PaginationContent, PaginationItem } from '@/components/ui/pagination';
-
-import { nextPageSearch, previousPageSearch, visibleRange } from '../pagination-state';
-import { serializeCatalogSearch } from '../search-params';
-import type { CatalogPage, CatalogSearch } from '../types';
+import {
+  nextPageSearch,
+  previousPageSearch,
+  visibleRange,
+} from '@/features/catalog/pagination-state';
+import { serializeCatalogSearch } from '@/features/catalog/search-params';
+import type { CatalogPage, CatalogSearch } from '@/features/catalog/types';
 
 function href(search: CatalogSearch) {
   return `/search?${serializeCatalogSearch(search).toString()}#search-results`;

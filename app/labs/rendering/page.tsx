@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 
+import { EvidencePanel } from '@/app/labs/rendering/_components/evidence-panel';
 import { buttonVariants } from '@/components/button/button-variants';
+import { RegionError } from '@/components/region-error/region-error';
 import { Button } from '@/components/ui/button';
 import { getPublishedProductBySlug } from '@/features/catalog/cache';
-import { RegionError } from '@/features/catalog/components/region-error';
-import { EvidencePanel } from '@/features/labs/components/evidence-panel';
 import { ImplementationMap } from '@/features/labs/components/implementation-map';
 import {
   completeRecommendationsEvidence,

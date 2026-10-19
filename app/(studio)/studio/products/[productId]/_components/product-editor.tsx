@@ -9,9 +9,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-
-import { enableProductPreviewAction, updateProductAction } from '../actions';
-import { initialStudioActionState, type StudioProduct } from '../types';
+import { enableProductPreviewAction, updateProductAction } from '@/features/studio/actions';
+import { initialStudioActionState, type StudioProduct } from '@/features/studio/types';
 
 const statusOptions = [
   { value: 'draft', label: 'Draft' },

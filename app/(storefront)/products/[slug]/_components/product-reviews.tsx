@@ -1,6 +1,5 @@
-import { applyLabScenario, readLabScenario } from '@/features/labs/scenario';
-
-import { getProductReviews } from '../cache';
+import { getProductReviews } from '@/features/catalog/cache';
+import { applyLabScenario, readLabScenario } from '@/lib/labs/scenario';
 
 export async function ProductReviews({ productId }: { productId: string }) {
   const scenario = await readLabScenario();

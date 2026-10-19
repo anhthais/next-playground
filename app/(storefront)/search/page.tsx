@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 
+import { SearchForm } from '@/app/(storefront)/search/_components/search-form';
+import { SearchResults } from '@/app/(storefront)/search/_components/search-results';
 import { HeroHalo } from '@/components/hero-halo/hero-halo';
 import { Skeleton } from '@/components/ui/skeleton';
-import { SearchForm } from '@/features/catalog/components/search-form';
-import { SearchResults } from '@/features/catalog/components/search-results';
 
 import { SearchPageSkeleton } from './_components/search-page-skeleton';
 

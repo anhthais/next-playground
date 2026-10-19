@@ -2,10 +2,10 @@ import Link from 'next/link';
 
 import { buttonVariants } from '@/components/button/button-variants';
 import { StatePanel } from '@/components/state-panel/state-panel';
+import { searchProducts } from '@/features/catalog/cache';
+import { ProductGrid } from '@/features/catalog/components/product-grid';
+import { parseCatalogSearch, serializeCatalogSearch } from '@/features/catalog/search-params';
 
-import { searchProducts } from '../cache';
-import { parseCatalogSearch, serializeCatalogSearch } from '../search-params';
-import { ProductGrid } from './product-grid';
 import { ProductList } from './product-list';
 import { SearchPagination } from './search-pagination';
 import { SearchResultFocus } from './search-result-focus';

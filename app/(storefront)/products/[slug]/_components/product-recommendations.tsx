@@ -1,7 +1,6 @@
-import { applyLabScenario, readLabScenario } from '@/features/labs/scenario';
-
-import { getRecommendations } from '../cache';
-import { ProductGrid } from './product-grid';
+import { getRecommendations } from '@/features/catalog/cache';
+import { ProductGrid } from '@/features/catalog/components/product-grid';
+import { applyLabScenario, readLabScenario } from '@/lib/labs/scenario';
 
 export async function ProductRecommendations({
   productId,

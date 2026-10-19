@@ -1,8 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
-
-import { selectDemoUserAction } from '../actions/select-demo-user';
+import { selectDemoUserAction } from '@/features/account/actions/select-demo-user';
 
 const identities = [
   { value: 'shopper', label: 'Demo shopper' },

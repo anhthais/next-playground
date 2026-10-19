@@ -3,9 +3,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const actionFiles = [
-  'features/checkout/components/checkout-form.tsx',
-  'features/studio/components/inventory-editor.tsx',
-  'features/studio/components/product-editor.tsx',
+  'app/(storefront)/checkout/_components/checkout-form.tsx',
+  'app/(studio)/studio/products/[productId]/_components/inventory-editor.tsx',
+  'app/(studio)/studio/products/[productId]/_components/product-editor.tsx',
 ];
 
 test('action feedback is delivered by toast rather than inline UI', () => {

@@ -1,6 +1,6 @@
+import { SessionControl } from '@/components/dev-settings/session-control';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverTitle, PopoverTrigger } from '@/components/ui/popover';
-import { SessionControl } from '@/features/account/components/session-control';
 
 import { AppearanceSwitcher } from './appearance-switcher';
 
