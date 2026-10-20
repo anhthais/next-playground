@@ -10,7 +10,7 @@ export function DevSettings() {
       <PopoverTrigger>
         <Button
           aria-label="Developer settings"
-          className="group min-h-13 gap-[0.65rem] rounded-full border-line-strong bg-popover py-2 pr-4 pl-[0.55rem] text-xs font-bold tracking-[0.02em] shadow-[0_0.8rem_2rem_rgb(var(--shadow)/0.22)] backdrop-blur-lg transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_1.1rem_2.4rem_rgb(var(--shadow)/0.28)]"
+          className="group min-h-13 gap-[0.65rem] rounded-full border-line-strong bg-popover py-2 pr-4 pl-[0.55rem] text-xs font-bold tracking-[0.02em] shadow-[0_0.8rem_2rem_rgb(var(--shadow)/0.22)] backdrop-blur-lg transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_1.1rem_2.4rem_rgb(var(--shadow)/0.28)] [@media(prefers-reduced-transparency:reduce)]:bg-surface [@media(prefers-reduced-transparency:reduce)]:backdrop-filter-none supports-[not_(backdrop-filter:blur(1px))]:bg-surface"
           type="button"
           variant="outline"
         >

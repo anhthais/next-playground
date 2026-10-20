@@ -4,9 +4,11 @@ import { buttonVariants } from '@/components/button/button-variants';
 import { StatePanel } from '@/components/state-panel/state-panel';
 import type { ActivityItem } from '@/features/account/repository';
 
+import { AccountPanel } from '../../_components/account-panel';
+
 export function ActivityFeed({ activity }: { activity: readonly ActivityItem[] }) {
   return (
-    <section className="grid content-start gap-4 rounded-xl border bg-surface p-[clamp(1.25rem,3vw,2rem)] shadow-[0_0.2rem_1rem_rgb(var(--shadow)/0.04)] transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_0.8rem_1.8rem_rgb(var(--shadow)/0.08)] [&_h2]:m-0 [&_h2]:text-[clamp(1.5rem,3vw,2.25rem)] [&_h2]:tracking-[-0.045em]">
+    <AccountPanel>
       <p className="eyebrow">Activity</p>
       <h2>Recent mutations</h2>
       {activity.length === 0 ? (
@@ -41,6 +43,6 @@ export function ActivityFeed({ activity }: { activity: readonly ActivityItem[] }
           ))}
         </ol>
       )}
-    </section>
+    </AccountPanel>
   );
 }
