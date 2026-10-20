@@ -6,8 +6,8 @@ import type { ProductDetail } from '@/features/catalog/types';
 
 export function ProductQuickView({ product }: { product: ProductDetail }) {
   return (
-    <article className="grid min-h-[min(38rem,calc(100dvh-5rem))] grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] max-[760px]:min-h-0 max-[760px]:grid-cols-1">
-      <div className="flex items-center justify-center overflow-hidden bg-surface-subtle p-4 [&_img]:h-full [&_img]:w-full [&_img]:object-contain max-[760px]:[&_img]:h-auto max-[760px]:[&_img]:max-h-[42svh]">
+    <article className="grid grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] max-[760px]:min-h-0 max-[760px]:grid-cols-1">
+      <div className="flex items-center justify-center overflow-hidden bg-surface-subtle p-4 rounded-lg">
         <ProductMedia
           image={product.image}
           priority

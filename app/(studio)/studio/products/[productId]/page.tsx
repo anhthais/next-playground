@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { InventoryEditor } from '@/app/(studio)/studio/products/[productId]/_components/inventory-editor';
 import { ProductEditor } from '@/app/(studio)/studio/products/[productId]/_components/product-editor';
 import { getStudioProduct } from '@/features/studio/repository';
-import { requireRole } from '@/lib/auth/dal';
+import { verifySession } from '@/lib/auth/dal';
 
 import { ProductEditorSkeleton } from './_components/product-editor-skeleton';
 
@@ -19,7 +20,13 @@ export default function StudioProductPage({ params }: PageProps<'/studio/product
 async function StudioProductContent({
   params,
 }: Pick<PageProps<'/studio/products/[productId]'>, 'params'>) {
-  await requireRole('admin');
+  const viewer = await verifySession();
+  if (!viewer) {
+    redirect('/?access=sign-in-required');
+  }
+  if (viewer.role !== 'admin') {
+    redirect('/?access=admin-required');
+  }
   const { productId } = await params;
   const product = await getStudioProduct(productId);
   if (!product) {

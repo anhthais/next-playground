@@ -3,10 +3,10 @@ import { Suspense } from 'react';
 import { CatalogHome } from '@/app/(storefront)/_components/catalog-home';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export default function HomePage() {
+export default function HomePage({ searchParams }: PageProps<'/'>) {
   return (
     <Suspense fallback={<CatalogHomeSkeleton />}>
-      <CatalogHome />
+      <CatalogHome searchParams={searchParams} />
     </Suspense>
   );
 }

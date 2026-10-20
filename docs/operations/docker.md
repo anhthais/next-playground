@@ -12,7 +12,7 @@ curl http://localhost:3000/api/health
 curl http://localhost:3000/api/ready
 ```
 
-Set `APP_PORT` when port 3000 is occupied. Supply strong, distinct `SESSION_SECRET`, `DRAFT_MODE_SECRET`, and `CATALOG_WEBHOOK_SECRET` values outside local development. `APP_VERSION` should be the immutable release identifier.
+Set `APP_PORT` when port 3000 is occupied. Supply strong, distinct `SESSION_SECRET` and `CATALOG_WEBHOOK_SECRET` values outside local development. `APP_VERSION` should be the immutable release identifier.
 
 Product routes are enumerated during the Next build, so the builder needs a read-only catalog connection. Compose defaults `BUILD_DATABASE_URL` to the PostgreSQL port exposed on `host.docker.internal`; CI must provide its own reachable build database URL.
 

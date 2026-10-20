@@ -10,7 +10,6 @@ import { RegionError } from '@/components/region-error/region-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getPublishedProductBySlug, listPublishedProductSlugs } from '@/features/catalog/cache';
 import { buildProductMetadata } from '@/features/catalog/metadata';
-import { resolveProductForRequest } from '@/features/catalog/preview';
 import { RoutingProbe } from '@/features/labs/components/routing-probe';
 import { serverEnv } from '@/lib/env/server';
 
@@ -37,33 +36,31 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: PageProps<'/products/[slug]'>) {
   const { slug } = await params;
-  const { preview, product } = await resolveProductForRequest(slug);
+  const product = await getProduct(slug);
   if (!product) {
     notFound();
   }
 
   return (
     <main className="page-content">
-      {preview ? null : (
-        <ProductJsonLd
-          canonicalBase={new URL(serverEnv.APP_URL)}
-          product={product}
-        />
-      )}
+      <ProductJsonLd
+        canonicalBase={new URL(serverEnv.APP_URL)}
+        product={product}
+      />
       <Suspense fallback={null}>
         <RoutingProbe
           evidence={{
-            dataPolicy: preview ? 'preview-uncached' : 'public-cached',
+            dataPolicy: 'public-cached',
             matchedSlots: [],
             navigationHint: 'hard',
             presentation: 'full-page',
-            preview,
+            preview: false,
           }}
         />
       </Suspense>
       <ProductDetail product={product} />
       <AddToCartForm
-        disabled={preview || product.stock === 'sold-out'}
+        disabled={product.stock === 'sold-out'}
         productId={product.id}
       />
       <div className="grid gap-4">

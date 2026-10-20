@@ -19,6 +19,14 @@ export interface ActivityItem {
   outcome: string;
 }
 
+export const accountActivityPageSize = 5;
+
+export interface AccountActivityPage {
+  items: readonly ActivityItem[];
+  page: number;
+  totalCount: number;
+}
+
 export async function getAccountOverview(viewerId: string): Promise<AccountOverview> {
   const [viewer] = await db
     .select({
@@ -43,16 +51,30 @@ export async function getAccountOverview(viewerId: string): Promise<AccountOverv
   };
 }
 
-export async function getAccountActivity(viewerId: string): Promise<readonly ActivityItem[]> {
-  return db
-    .select({
-      createdAt: mutationReceipts.createdAt,
-      id: mutationReceipts.id,
-      operation: mutationReceipts.operation,
-      outcome: mutationReceipts.outcome,
-    })
-    .from(mutationReceipts)
-    .where(eq(mutationReceipts.userId, viewerId))
-    .orderBy(desc(mutationReceipts.createdAt))
-    .limit(6);
+export async function getAccountActivityPage(
+  viewerId: string,
+  page = 1,
+  pageSize = accountActivityPageSize,
+): Promise<AccountActivityPage> {
+  const where = eq(mutationReceipts.userId, viewerId);
+  const [items, totalRows] = await Promise.all([
+    db
+      .select({
+        createdAt: mutationReceipts.createdAt,
+        id: mutationReceipts.id,
+        operation: mutationReceipts.operation,
+        outcome: mutationReceipts.outcome,
+      })
+      .from(mutationReceipts)
+      .where(where)
+      .orderBy(desc(mutationReceipts.createdAt), desc(mutationReceipts.id))
+      .limit(pageSize)
+      .offset((page - 1) * pageSize),
+    db.select({ value: count() }).from(mutationReceipts).where(where),
+  ]);
+  return { items, page, totalCount: totalRows[0]?.value ?? 0 };
+}
+
+export async function getRecentAccountActivity(viewerId: string): Promise<readonly ActivityItem[]> {
+  return getAccountActivityPage(viewerId, 1, 6).then((result) => result.items);
 }

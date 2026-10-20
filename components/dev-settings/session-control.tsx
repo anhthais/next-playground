@@ -1,44 +1,16 @@
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Select, SelectItem } from '@/components/ui/select';
-import { selectDemoUserAction } from '@/features/account/actions/select-demo-user';
+import { eq } from 'drizzle-orm';
 
-const identities = [
-  { value: 'shopper', label: 'Demo shopper' },
-  { value: 'admin', label: 'Demo admin' },
-] as const;
+import { readSession } from '@/lib/auth/session';
+import { db } from '@/lib/db/client';
+import { users } from '@/lib/db/schema';
 
-export function SessionControl() {
-  return (
-    <form action={selectDemoUserAction}>
-      <Label
-        className="sr-only"
-        htmlFor="demo-user"
-      >
-        Demo identity
-      </Label>
-      <Select
-        aria-label="Demo identity"
-        name="user"
-        defaultSelectedKey="admin"
-        className="w-full"
-      >
-        {identities.map((identity) => (
-          <SelectItem
-            key={identity.value}
-            id={identity.value}
-          >
-            {identity.label}
-          </SelectItem>
-        ))}
-      </Select>
-      <Button
-        variant="outline"
-        type="submit"
-      >
-        Switch demo user
-      </Button>
-      <p className="text-xs text-muted-foreground">Demo-only identity switcher</p>
-    </form>
-  );
+import { SessionControlForm } from './session-control-form';
+
+export async function SessionControl() {
+  const session = await readSession();
+  const [currentUser] = session
+    ? await db.select({ slug: users.slug }).from(users).where(eq(users.id, session.userId))
+    : [];
+
+  return <SessionControlForm currentIdentity={currentUser?.slug ?? null} />;
 }

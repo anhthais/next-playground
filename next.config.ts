@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   experimental: {
     instrumentationClientRouterTransitionEvents: true,
+    serverActions: { bodySizeLimit: '6mb' },
   },
   images: {
     remotePatterns: [

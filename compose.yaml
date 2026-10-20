@@ -24,7 +24,6 @@ services:
       APP_VERSION: ${APP_VERSION:-0.1.0-local}
       CATALOG_WEBHOOK_SECRET: ${CATALOG_WEBHOOK_SECRET:-local-webhook-secret-change-before-production}
       DATABASE_URL: postgresql://northstar:northstar@db:5432/northstar
-      DRAFT_MODE_SECRET: ${DRAFT_MODE_SECRET:-local-draft-secret-change-before-production}
       LABS_ENABLED: ${LABS_ENABLED:-1}
       SESSION_SECRET: ${SESSION_SECRET:-local-session-secret-change-before-production}
     depends_on:

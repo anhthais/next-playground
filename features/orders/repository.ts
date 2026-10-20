@@ -1,23 +1,42 @@
 import 'server-only';
 
-import { and, desc, eq } from 'drizzle-orm';
+import { and, count, desc, eq } from 'drizzle-orm';
 
 import { db } from '@/lib/db/client';
 import { orderItems, orders } from '@/lib/db/schema';
 
 import type { OrderDetail, OrderSummary } from './types';
 
-export async function listOrdersForViewer(viewerId: string): Promise<readonly OrderSummary[]> {
-  return db
-    .select({
-      id: orders.id,
-      totalAmount: orders.totalAmount,
-      currency: orders.currency,
-      createdAt: orders.createdAt,
-    })
-    .from(orders)
-    .where(eq(orders.userId, viewerId))
-    .orderBy(desc(orders.createdAt));
+export const orderHistoryPageSize = 5;
+
+export interface OrderHistoryPage {
+  items: readonly OrderSummary[];
+  page: number;
+  totalCount: number;
+}
+
+export async function listOrdersForViewer(
+  viewerId: string,
+  page = 1,
+  pageSize = orderHistoryPageSize,
+): Promise<OrderHistoryPage> {
+  const where = eq(orders.userId, viewerId);
+  const [items, totalRows] = await Promise.all([
+    db
+      .select({
+        id: orders.id,
+        totalAmount: orders.totalAmount,
+        currency: orders.currency,
+        createdAt: orders.createdAt,
+      })
+      .from(orders)
+      .where(where)
+      .orderBy(desc(orders.createdAt), desc(orders.id))
+      .limit(pageSize)
+      .offset((page - 1) * pageSize),
+    db.select({ value: count() }).from(orders).where(where),
+  ]);
+  return { items, page, totalCount: totalRows[0]?.value ?? 0 };
 }
 export async function getOrderForViewer(
   viewerId: string,

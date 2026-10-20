@@ -18,7 +18,6 @@ ENV APP_VERSION=$APP_VERSION
 ENV APP_URL=http://localhost:3000
 ENV DATABASE_URL=$BUILD_DATABASE_URL
 ENV SESSION_SECRET=build-only-session-secret-at-least-32-characters
-ENV DRAFT_MODE_SECRET=build-only-draft-secret-at-least-32-characters
 ENV CATALOG_WEBHOOK_SECRET=build-only-webhook-secret-at-least-32-characters
 RUN pnpm build
 

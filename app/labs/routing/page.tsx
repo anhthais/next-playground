@@ -54,7 +54,6 @@ export default function RoutingLabPage() {
         files={[
           'app/(storefront)/search/@quickView/(..)products/[slug]/page.tsx',
           'app/(account)/account/layout.tsx',
-          'features/catalog/preview.ts',
           'app/sitemap.ts',
           'app/robots.ts',
         ]}

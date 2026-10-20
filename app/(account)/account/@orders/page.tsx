@@ -18,18 +18,18 @@ export default function AccountOrdersSlot() {
 
 async function AccountOrdersContent() {
   const viewer = await requireViewer();
-  const orders = await listOrdersForViewer(viewer.id);
+  const orderPage = await listOrdersForViewer(viewer.id, 1, 3);
 
   return (
-    <AccountPanel className="col-span-full row-start-2 max-[760px]:col-auto max-[760px]:row-auto">
+    <AccountPanel className="w-full">
       <div className="flex items-end justify-between gap-4 [&>div]:grid [&>div]:gap-2 [&>a]:text-sm [&>a]:font-semibold [&>a]:text-primary">
         <div>
-          <p className="eyebrow">Recent orders</p>
-          <h2>Purchase history</h2>
+          <p className="eyebrow">Your purchases</p>
+          <h2>Recent orders</h2>
         </div>
         <Link href="/orders">View all</Link>
       </div>
-      <OrderList orders={orders.slice(0, 3)} />
+      <OrderList orders={orderPage.items} />
     </AccountPanel>
   );
 }

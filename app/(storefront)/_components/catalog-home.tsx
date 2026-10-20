@@ -6,13 +6,28 @@ import { HeroHalo } from '@/components/hero-halo/hero-halo';
 import { listFeaturedProducts } from '@/features/catalog/cache';
 import { ProductGrid } from '@/features/catalog/components/product-grid';
 
-export async function CatalogHome() {
+export async function CatalogHome({
+  searchParams,
+}: {
+  searchParams: Promise<{ access?: string | string[] }>;
+}) {
   await io();
   const products = await listFeaturedProducts();
+  const { access } = await searchParams;
+  const accessCode = Array.isArray(access) ? access[0] : access;
 
   return (
     <main className="page-content">
       <section className="page-intro relative isolate [&>:not([aria-hidden=true])]:relative [&>:not([aria-hidden=true])]:z-1 forced-colors:[&_[aria-hidden=true]]:hidden">
+        {accessCode === 'admin-required' ? (
+          <p
+            className="status-message"
+            role="alert"
+          >
+            Studio requires the Demo admin identity. Open Dev settings, select Demo admin, and
+            switch users.
+          </p>
+        ) : null}
         <HeroHalo />
         <p className="eyebrow">Thoughtful tools for focused work</p>
         <h1>Objects that make the everyday desk work harder.</h1>

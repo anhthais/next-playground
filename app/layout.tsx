@@ -2,12 +2,9 @@ import './globals.css';
 
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import Script from 'next/script';
-import { Suspense } from 'react';
 
 import { DevSettings } from '@/components/dev-settings/dev-settings';
 import { PageShell } from '@/components/page-shell/page-shell';
-import { PreviewBanner } from '@/components/preview-banner/preview-banner';
 import { AppProviders } from '@/components/providers/app-providers';
 import { SiteFooter } from '@/components/site-footer/site-footer';
 import { SiteHeader } from '@/components/site-header/site-header';
@@ -41,18 +38,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body>
-        <Script
-          id="appearance-bootstrap"
-          strategy="beforeInteractive"
-        >
-          {themeBootstrapScript}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
         <AppProviders>
           <PageShell>
             <div className="sticky top-0 z-40">
-              <Suspense fallback={null}>
-                <PreviewBanner />
-              </Suspense>
               <SiteHeader />
             </div>
             {children}

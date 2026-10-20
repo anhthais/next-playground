@@ -27,7 +27,7 @@ export function QuickViewDialog({ children, label }: { children: ReactNode; labe
           close();
         }
       }}
-      className="max-h-[calc(100dvh-2rem)] min-h-[min(42rem,calc(100dvh-2rem))] w-[min(80rem,calc(100vw-2rem))] max-w-none overflow-y-auto bg-popover/95 p-6 backdrop-blur-xl max-[760px]:min-h-0"
+      className="max-h-[calc(100dvh-10rem)] min-h-[min(42rem,calc(100dvh-10rem))] max-w-[calc(100vw-10rem)] overflow-y-auto bg-popover/95 p-4 backdrop-blur-xl max-[760px]:min-h-0"
       showCloseButton={false}
     >
       <DialogTitle className="sr-only">{label}</DialogTitle>

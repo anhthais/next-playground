@@ -1,6 +1,4 @@
-import { type ReactNode, Suspense } from 'react';
-
-import { RoutingProbe } from '@/features/labs/components/routing-probe';
+import type { ReactNode } from 'react';
 
 export default function AccountDashboardLayout({
   activity,
@@ -14,26 +12,15 @@ export default function AccountDashboardLayout({
   return (
     <main className="page-content">
       <header className="page-intro">
-        <p className="eyebrow">Parallel account</p>
-        <h1>One dashboard, independently streamed regions.</h1>
-        <p>Profile, orders, and activity authorize and resolve inside their own route slots.</p>
+        <p className="eyebrow">Your account</p>
+        <h1>Welcome back.</h1>
+        <p>Manage your profile and keep track of your purchases in one place.</p>
       </header>
-      <div className="grid grid-cols-2 gap-4 max-[760px]:grid-cols-1">
+      <div className="grid items-start gap-6">
         {children}
         {orders}
         {activity}
       </div>
-      <Suspense fallback={null}>
-        <RoutingProbe
-          evidence={{
-            dataPolicy: 'public-cached',
-            matchedSlots: ['children', 'orders', 'activity'],
-            navigationHint: 'soft-expected',
-            presentation: 'parallel-account',
-            preview: false,
-          }}
-        />
-      </Suspense>
     </main>
   );
 }

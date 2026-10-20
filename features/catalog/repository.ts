@@ -278,23 +278,6 @@ export async function getPublishedProductBySlugUncached(
   };
 }
 
-export async function getPreviewProductBySlugUncached(slug: string): Promise<ProductDetail | null> {
-  const rows = await productsQuery()
-    .where(eq(products.slug, slug))
-    .orderBy(asc(productImages.sortOrder));
-  const primaryRow = rows[0];
-
-  if (!primaryRow) {
-    return null;
-  }
-
-  return {
-    ...toProductCard(primaryRow),
-    categoryId: primaryRow.categoryId,
-    images: rows.map((row) => toImage(row)),
-  };
-}
-
 export async function listPublishedProductSlugsUncached(): Promise<readonly string[]> {
   const rows = await db
     .select({ slug: products.slug })

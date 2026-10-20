@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { enableProductPreviewAction, updateProductAction } from '@/features/studio/actions';
+import { updateProductAction } from '@/features/studio/actions';
 import { initialStudioActionState, type StudioProduct } from '@/features/studio/types';
 
 const statusOptions = [
@@ -43,7 +43,7 @@ export function ProductEditor({ product }: { product: StudioProduct }) {
         <input
           name="version"
           type="hidden"
-          value={product.updatedAt.toISOString()}
+          value={product.version}
         />
         <Label className="grid gap-2">
           Name
@@ -82,9 +82,10 @@ export function ProductEditor({ product }: { product: StudioProduct }) {
         <Select
           label="Status"
           name="status"
-          defaultSelectedKey={product.status}
+          defaultValue={product.status}
           aria-invalid={Boolean(state.fieldErrors?.status?.length)}
           className="w-full"
+          popoverClassName="bg-background"
         >
           {statusOptions.map((option) => (
             <SelectItem
@@ -104,22 +105,6 @@ export function ProductEditor({ product }: { product: StudioProduct }) {
           type="submit"
         >
           Save product
-        </Button>
-      </form>
-      <form
-        action={enableProductPreviewAction}
-        className="grid gap-3"
-      >
-        <input
-          name="productId"
-          type="hidden"
-          value={product.id}
-        />
-        <Button
-          variant="outline"
-          type="submit"
-        >
-          Preview product
         </Button>
       </form>
     </div>

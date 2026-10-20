@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { connection } from 'next/server';
 
 export interface RoutingEvidence {
-  dataPolicy: 'public-cached' | 'preview-uncached';
+  dataPolicy: 'public-cached';
   matchedSlots: readonly string[];
   navigationHint: 'hard' | 'soft-expected';
   presentation: 'full-page' | 'quick-view' | 'parallel-account';

@@ -1,4 +1,5 @@
 export const catalogTag = 'catalog';
+export const studioImageLibraryTag = 'studio:image-library';
 
 export function categoryTag(slug: string) {
   return `category:${slug}`;

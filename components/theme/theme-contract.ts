@@ -4,6 +4,7 @@ export type Appearance = (typeof appearances)[number];
 export type ResolvedAppearance = Exclude<Appearance, 'system'>;
 
 export const APPEARANCE_STORAGE_KEY = 'northstar:appearance';
+export const APPEARANCE_COOKIE_NAME = 'northstar_appearance';
 export const defaultAppearance: Appearance = 'system';
 
 export function isAppearance(value: unknown): value is Appearance {

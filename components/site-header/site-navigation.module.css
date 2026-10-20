@@ -79,6 +79,30 @@
   min-width: 0;
 }
 
+.accountLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  border-radius: 999px;
+  padding: 0.5rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.accountLink:hover,
+.accountLink.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .desktopNav a,
 .drawerNav a {
   color: var(--muted);
@@ -121,6 +145,10 @@
   font-size: 1.2rem;
 }
 
+.accountLabel {
+  display: inline;
+}
+
 .drawer {
   width: min(22rem, 88vw);
   padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
@@ -160,6 +188,13 @@
   }
   .desktopNav {
     display: none;
+  }
+  .accountLink {
+    margin-left: auto;
+    min-height: 2.75rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding-inline: 0.75rem;
   }
   .menuButton {
     display: grid;

@@ -2,20 +2,19 @@
 
 ## Overview
 
-Studio is the admin surface for product and inventory mutation. It owns validation, authorization, mutation receipts, preview entry, and read-your-own-writes cache behavior.
+Studio is the admin surface for product and inventory mutation. It owns validation, authorization, mutation receipts, and read-your-own-writes cache behavior.
 
 ## Features
 
 - Product editing
 - Inventory adjustment
 - Draft, published, and archived product states
-- Authorized Draft Mode preview
 - Mutation receipts with safe metadata
 - Immediate semantic cache updates after successful transactions
 
 ## Flow
 
-Route-local editors submit Server Actions in `features/studio/actions.ts`. Actions require the admin role, validate input, complete database transactions, record bounded receipts, and call `updateTag` only after durable writes. Preview entry validates the requested product before enabling Draft Mode.
+Route-local editors submit Server Actions in `features/studio/actions.ts`. Actions require the admin role, validate input, complete database transactions, record bounded receipts, and call `updateTag` only after durable writes.
 
 ## Practices
 

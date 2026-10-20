@@ -2,7 +2,7 @@
 
 ## Overview
 
-The catalog service owns public product discovery and product render models. PostgreSQL is authoritative; `features/catalog/cache.ts` is the cached public-read gateway, while preview reads bypass public caches.
+The catalog service owns public product discovery and product render models. PostgreSQL is authoritative; `features/catalog/cache.ts` is the cached public-read gateway.
 
 ## Features
 
@@ -11,7 +11,6 @@ The catalog service owns public product discovery and product render models. Pos
 - Product detail with independently streamed reviews and recommendations
 - Intercepted product quick view from search
 - Product metadata, JSON-LD, sitemap entries, and generated Open Graph images
-- Draft Mode reads for authorized Studio preview
 
 ## Flow
 

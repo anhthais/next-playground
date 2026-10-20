@@ -1,3 +1,4 @@
+import { io } from 'next/cache';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -16,6 +17,7 @@ export default function InterceptedProductPage({ params }: PageProps<'/products/
 }
 
 async function QuickViewContent({ params }: { params: PageProps<'/products/[slug]'>['params'] }) {
+  await io();
   const { slug } = await params;
   const product = await getPublishedProductBySlug(slug);
 

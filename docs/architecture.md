@@ -8,7 +8,7 @@ Northstar uses Server Components by default. Route files compose features; domai
 
 ## Rendering and routing
 
-The storefront uses Partial Prerendering and Suspense to keep stable shells available while database-backed regions stream. Search state belongs to the URL. Product identity renders before independent reviews and recommendations. Search owns an intercepted quick-view slot; account regions use independent parallel slots. Draft Mode uses uncached reads and never enters public catalog caches.
+The storefront uses Partial Prerendering and Suspense to keep stable shells available while database-backed regions stream. Search state belongs to the URL. Product identity renders before independent reviews and recommendations. Search owns an intercepted quick-view slot; account regions use independent parallel slots.
 
 Every route owns its page-only components and matching loading geometry in a direct `_components` directory. Shared controls come from the current shadcn React Aria registry under `components/ui`; custom reusable compositions live in named folders under `components`. The site header remains a custom composition because it owns product navigation behavior. It uses Zustand for its `top`, `expanded`, and `compact` interface states and the mobile Sheet state.
 

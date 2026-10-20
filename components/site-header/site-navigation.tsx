@@ -1,6 +1,6 @@
 'use client';
 
-import { MenuIcon } from 'lucide-react';
+import { MenuIcon, UserRoundIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -8,15 +8,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
-import {
-  navigationDestination,
-  navigationLinks,
-  QUICK_VIEW_EVENT,
-} from './navigation-state';
+import { navigationDestination, navigationLinks, QUICK_VIEW_EVENT } from './navigation-state';
 import styles from './site-navigation.module.css';
 import { useNavigationStore } from './site-navigation-store';
 
-export function SiteNavigation() {
+export function SiteNavigation({ isAdmin }: { isAdmin: boolean }) {
   const pathname = usePathname();
   const [interceptedQuickView, setInterceptedQuickView] = useState(false);
   const selected = navigationDestination(pathname, interceptedQuickView);
@@ -26,6 +22,11 @@ export function SiteNavigation() {
   const setOpen = useNavigationStore((state) => state.setMobileOpen);
   const closeMobile = useNavigationStore((state) => state.closeMobile);
   const previousPath = useRef(pathname);
+  const accountSelected = selected === '/account';
+  const visibleLinks = navigationLinks.filter(
+    ({ href }) => href !== '/account' && (href !== '/studio' || isAdmin),
+  );
+  const regularLinks = visibleLinks;
 
   useEffect(() => {
     const onQuickView = (event: Event) => {
@@ -78,7 +79,6 @@ export function SiteNavigation() {
         className={styles.bar}
         data-mode={headerMode}
       >
-        
         <Link
           className={styles.brand}
           href="/"
@@ -95,7 +95,7 @@ export function SiteNavigation() {
           aria-label="Primary navigation"
           className={styles.desktopNav}
         >
-          {navigationLinks.map(({ href, label }) => (
+          {regularLinks.map(({ href, label }) => (
             <Link
               aria-current={selected === href ? 'page' : undefined}
               className={selected === href ? styles.active : undefined}
@@ -106,6 +106,19 @@ export function SiteNavigation() {
             </Link>
           ))}
         </nav>
+        <Link
+          aria-current={accountSelected ? 'page' : undefined}
+          aria-label="Account"
+          className={`${styles.accountLink}${accountSelected ? ` ${styles.active}` : ''}`}
+          href="/account"
+          title="Account"
+        >
+          <UserRoundIcon
+            aria-hidden="true"
+            size={19}
+          />
+          <span className={styles.accountLabel}>Account</span>
+        </Link>
         <SheetTrigger
           isOpen={open}
           onOpenChange={setOpen}
@@ -130,7 +143,7 @@ export function SiteNavigation() {
               aria-label="Mobile navigation"
               className={styles.drawerNav}
             >
-              {navigationLinks.map(({ href, label }) => (
+              {visibleLinks.map(({ href, label }) => (
                 <Link
                   aria-current={selected === href ? 'page' : undefined}
                   className={selected === href ? styles.active : undefined}
@@ -151,7 +164,7 @@ export function SiteNavigation() {
           aria-label="Mobile navigation"
           className={styles.fallbackNav}
         >
-          {navigationLinks.map(({ href, label }) => (
+          {visibleLinks.map(({ href, label }) => (
             <Link
               href={href}
               key={href}

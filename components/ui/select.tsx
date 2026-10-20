@@ -26,6 +26,7 @@ export interface SelectProps<T, M extends 'single' | 'multiple' = 'single'> exte
   AriaSelectProps<T, M>,
   'children'
 > {
+  popoverClassName?: string;
   label?: string;
   description?: string;
   errorMessage?: string;
@@ -35,6 +36,7 @@ export interface SelectProps<T, M extends 'single' | 'multiple' = 'single'> exte
 
 function Select<T, M extends 'single' | 'multiple' = 'single'>({
   className,
+  popoverClassName,
   label,
   description,
   errorMessage,
@@ -62,7 +64,7 @@ function Select<T, M extends 'single' | 'multiple' = 'single'>({
       </Button>
       {description && <FieldDescription>{description}</FieldDescription>}
       <FieldError>{errorMessage}</FieldError>
-      <AriaPopover className="z-50 min-w-(--trigger-width) overflow-hidden rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none">
+      <AriaPopover className={cn('z-50 min-w-(--trigger-width) overflow-hidden rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none', popoverClassName)}>
         <ListBox
           items={items}
           className="max-h-[inherit] min-w-full overflow-auto outline-none"

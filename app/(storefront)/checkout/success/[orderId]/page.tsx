@@ -21,10 +21,11 @@ async function CheckoutSuccessContent({
       <p className="status-message">Reference: {orderId}</p>
       <Link
         className={buttonVariants()}
-        href="/orders"
+        href={`/orders/${orderId}`}
       >
-        View orders
+        View order details
       </Link>
+      <Link href="/orders">View purchase history</Link>
     </main>
   );
 }

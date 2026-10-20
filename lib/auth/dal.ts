@@ -38,7 +38,7 @@ export const requireViewer = cache(async (): Promise<Viewer> => {
 export const requireRole = cache(async (role: Viewer['role']): Promise<Viewer> => {
   const viewer = await requireViewer();
   if (viewer.role !== role) {
-    redirect('/');
+    redirect('/?access=admin-required');
   }
   return viewer;
 });

@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { jwtVerify, SignJWT } from 'jose';
+import { cacheLife } from 'next/cache';
 import { cookies } from 'next/headers';
 
 import { serverEnv } from '@/lib/env/server';
@@ -10,13 +11,21 @@ import type { SessionClaims } from './types';
 export const sessionCookieName = 'northstar:session';
 const secret = new TextEncoder().encode(serverEnv.SESSION_SECRET);
 
+async function getSessionVerificationTime() {
+  'use cache';
+  cacheLife('minutes');
+  return new Date();
+}
+
 export async function readSession(): Promise<SessionClaims | null> {
   const token = (await cookies()).get(sessionCookieName)?.value;
   if (!token) {
     return null;
   }
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, secret, {
+      currentDate: await getSessionVerificationTime(),
+    });
     if (typeof payload.sub !== 'string' || typeof payload.exp !== 'number') {
       return null;
     }

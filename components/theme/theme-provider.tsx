@@ -44,10 +44,20 @@ function applyDocumentAppearance(appearance: Appearance) {
   document.documentElement.dataset.theme = resolveAppearance(appearance, prefersDarkAppearance());
 }
 
+function persistAppearance(appearance: Appearance) {
+  try {
+    window.localStorage.setItem(APPEARANCE_STORAGE_KEY, appearance);
+  } catch {}
+}
+
 function subscribe(onStoreChange: () => void) {
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   const synchronizeAppearance = () => {
-    applyDocumentAppearance(readAppearance());
+    const appearance = readAppearance();
+    applyDocumentAppearance(appearance);
+    try {
+      window.localStorage.setItem(APPEARANCE_STORAGE_KEY, appearance);
+    } catch {}
     onStoreChange();
   };
 
@@ -67,10 +77,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [appearance, resolvedAppearance] = snapshot.split('|') as [Appearance, ResolvedAppearance];
 
   const setAppearance = useCallback((nextAppearance: Appearance) => {
-    try {
-      window.localStorage.setItem(APPEARANCE_STORAGE_KEY, nextAppearance);
-    } catch {}
-
+    persistAppearance(nextAppearance);
     applyDocumentAppearance(nextAppearance);
     window.dispatchEvent(new Event(appearanceChangeEvent));
   }, []);

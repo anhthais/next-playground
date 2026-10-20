@@ -14,7 +14,7 @@ All database modules are server-only. Route and component code must not issue ad
 
 `features/catalog/cache.ts` is the public cached-read gateway. It applies `use cache`, explicit lifetimes, and semantic tags without reading cookies or headers. Product, category, and catalog tags are defined centrally in `lib/cache/tags.ts`.
 
-Studio mutations complete their database transaction before calling `updateTag`, giving the current request read-your-own-writes behavior. External webhooks use `revalidateTag(..., 'max')` after durable replay registration, producing stale-while-revalidate behavior. Draft Mode bypasses the public cache entirely.
+Studio mutations complete their database transaction before calling `updateTag`, giving the current request read-your-own-writes behavior. External webhooks use `revalidateTag(..., 'max')` after durable replay registration, producing stale-while-revalidate behavior.
 
 The cart page authenticates and reads its initial cart in a Server Component. That result seeds one browser TanStack Query cache under `['cart']`. Authenticated `/api/cart` handlers own subsequent reads and mutations, and successful responses replace optimistic cache data with the canonical server cart. Failed quantity and removal mutations restore their snapshots; per-product sequence numbers prevent an older response from replacing a newer edit.
 

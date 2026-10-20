@@ -10,6 +10,7 @@ export const themeBootstrapScript = `
   try {
     const stored = window.localStorage.getItem(storageKey);
     if (valid.has(stored)) appearance = stored;
+    window.localStorage.setItem(storageKey, appearance);
   } catch {}
 
   const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;

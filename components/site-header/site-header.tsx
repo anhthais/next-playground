@@ -1,19 +1,36 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 
+import { verifySession } from '@/lib/auth/dal';
+
 import { navigationLinks } from './navigation-state';
 import { SiteNavigation } from './site-navigation';
 import styles from './site-navigation.module.css';
 
 export function SiteHeader() {
   return (
-    <Suspense fallback={<SiteHeaderFallback />}>
-      <SiteNavigation />
+    <Suspense fallback={<SiteHeaderFallback isAdmin={false} />}>
+      <SiteHeaderContent />
     </Suspense>
   );
 }
 
-function SiteHeaderFallback() {
+async function SiteHeaderContent() {
+  const viewer = await verifySession();
+  const isAdmin = viewer?.role === 'admin';
+
+  return (
+    <>
+      <SiteNavigation isAdmin={isAdmin} />
+      <noscript>
+        <SiteHeaderFallback isAdmin={isAdmin} />
+      </noscript>
+    </>
+  );
+}
+
+function SiteHeaderFallback({ isAdmin }: { isAdmin: boolean }) {
+  const visibleLinks = navigationLinks.filter(({ href }) => href !== '/studio' || isAdmin);
   return (
     <header className={styles.outer}>
       <div className={styles.bar}>
@@ -33,7 +50,7 @@ function SiteHeaderFallback() {
           aria-label="Primary navigation"
           className={styles.fallbackLinks}
         >
-          {navigationLinks.map(({ href, label }) => (
+          {visibleLinks.map(({ href, label }) => (
             <Link
               href={href}
               key={href}
