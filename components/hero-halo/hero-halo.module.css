@@ -7,11 +7,13 @@
   border-radius: 50%;
   background: radial-gradient(circle, var(--hero-halo) 0%, transparent 68%);
   pointer-events: none;
+  transition: transform 120ms ease-out;
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .halo {
+    transition: none;
     will-change: auto;
   }
 }
