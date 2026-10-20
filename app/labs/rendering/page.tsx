@@ -55,7 +55,7 @@ async function RenderingLabContent() {
       </section>
       <form
         action={setLabScenario}
-        className="lab-controls"
+        className="flex flex-wrap gap-3"
       >
         {scenarios.map(([value, label]) => (
           <Button
@@ -71,7 +71,7 @@ async function RenderingLabContent() {
       </form>
       <EvidencePanel evidence={evidence} />
       {product ? (
-        <div className="product-regions">
+        <div className="grid gap-4">
           <RegionError title="Review evidence">
             <Suspense fallback={<EvidenceFallback label="Waiting for reviews…" />}>
               <ReviewsEvidence

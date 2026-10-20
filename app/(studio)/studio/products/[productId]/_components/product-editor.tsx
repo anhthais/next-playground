@@ -29,10 +29,10 @@ export function ProductEditor({ product }: { product: StudioProduct }) {
     successMessage: 'Product saved.',
   });
   return (
-    <div className="studio-editor-column">
+    <div className="grid content-start gap-3">
       <form
         action={action}
-        className="studio-form"
+        className="grid content-start gap-4 rounded-2xl border bg-surface p-[clamp(1.25rem,3vw,2rem)] [&_h2]:mb-1 [&_h2]:text-[1.35rem] [&_h2]:tracking-[-0.035em] [&_label]:grid [&_label]:gap-2 [&_label]:text-xs [&_label]:font-semibold [&_label]:text-muted-foreground [&_textarea]:min-h-28 [&_textarea]:resize-y [&_textarea]:py-[0.65rem] [&_p[aria-live]]:m-0 [&_p[aria-live]]:min-h-5 [&_p[aria-live]]:text-[0.8125rem] [&_p[aria-live]]:text-muted-foreground"
       >
         <h2>Product details</h2>
         <input
@@ -108,7 +108,7 @@ export function ProductEditor({ product }: { product: StudioProduct }) {
       </form>
       <form
         action={enableProductPreviewAction}
-        className="studio-preview-form"
+        className="grid gap-3"
       >
         <input
           name="productId"

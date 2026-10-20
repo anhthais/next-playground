@@ -12,7 +12,7 @@ const sortOptions: Array<{ value: CatalogSort; label: string }> = [
 
 export function SearchControls({ search }: { search: CatalogSearch }) {
   return (
-    <div className="search-controls">
+    <div className="col-span-full grid grid-cols-2 gap-4 max-[760px]:grid-cols-1 [&_label]:grid [&_label]:gap-2 [&_label]:text-xs [&_label]:font-semibold [&_label]:text-muted-foreground">
       <Label className="grid gap-2">
         <span>Category slug</span>
         <Input

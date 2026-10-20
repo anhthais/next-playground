@@ -18,7 +18,7 @@ export default function AccountDashboardLayout({
         <h1>One dashboard, independently streamed regions.</h1>
         <p>Profile, orders, and activity authorize and resolve inside their own route slots.</p>
       </header>
-      <div className="account-dashboard">
+      <div className="grid grid-cols-2 gap-4 max-[760px]:grid-cols-1">
         {children}
         {orders}
         {activity}

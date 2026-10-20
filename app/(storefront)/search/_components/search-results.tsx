@@ -28,7 +28,7 @@ export async function SearchResults({ searchParams }: { searchParams: Promise<Se
     });
     return (
       <section
-        className="search-results"
+        className="grid gap-6 [&_h1]:m-0 [&_h2]:m-0 [&_p]:m-0"
         id="search-results"
         tabIndex={-1}
       >
@@ -57,7 +57,7 @@ export async function SearchResults({ searchParams }: { searchParams: Promise<Se
 
   return (
     <section
-      className="search-results"
+      className="grid gap-6 [&_h1]:m-0 [&_h2]:m-0 [&_p]:m-0"
       id="search-results"
       tabIndex={-1}
     >
@@ -65,7 +65,7 @@ export async function SearchResults({ searchParams }: { searchParams: Promise<Se
         page={search.page}
         view={search.view}
       />
-      <div className="search-result-summary">
+      <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground max-[760px]:flex-col max-[760px]:items-start">
         <div>
           <h2>Search results</h2>
           {discardedCursor ? (

@@ -5,7 +5,7 @@ export function ProductPageSkeleton() {
     <section
       aria-busy="true"
       aria-label="Loading product"
-      className="product-detail"
+      className="grid grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] gap-[clamp(1.5rem,5vw,4rem)] max-[760px]:grid-cols-1"
     >
       <Skeleton className="min-h-[28rem]" />
       <div className="grid content-start gap-5">

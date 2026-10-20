@@ -4,7 +4,7 @@ export function SearchPageSkeleton() {
   return (
     <section
       aria-busy="true"
-      className="search-results"
+      className="grid gap-6 [&_h1]:m-0 [&_h2]:m-0 [&_p]:m-0"
     >
       <Skeleton className="h-10 w-56" />
       {[0, 1, 2, 3].map((row) => (

@@ -65,11 +65,11 @@ export function CartLine({ line }: { line: CartLineModel }) {
   return (
     <Item
       variant="outline"
-      className="cart-line"
+      className="grid grid-cols-[6rem_minmax(0,1fr)_auto] gap-5 rounded-2xl bg-surface p-5 shadow-[0_0.4rem_1.5rem_rgb(var(--shadow)/0.045)] max-[760px]:grid-cols-[4.5rem_minmax(0,1fr)] max-[760px]:gap-4"
     >
       <ItemMedia
         variant="image"
-        className="cart-line-media"
+        className="size-24 rounded-xl bg-surface-subtle max-[760px]:size-[4.5rem]"
       >
         {line.image ? (
           <Image
@@ -81,12 +81,12 @@ export function CartLine({ line }: { line: CartLineModel }) {
           />
         ) : (
           <div
-            className="cart-line-placeholder"
+            className="size-full bg-[linear-gradient(135deg,var(--surface-subtle),var(--accent-soft))]"
             aria-hidden="true"
           />
         )}
       </ItemMedia>
-      <ItemContent className="cart-line-copy">
+      <ItemContent className="self-center gap-2 [&_a]:text-inherit [&_a]:no-underline [&_a:hover]:text-primary">
         <ItemTitle>
           <Link href={`/products/${line.slug}`}>{line.name}</Link>
         </ItemTitle>
@@ -99,9 +99,9 @@ export function CartLine({ line }: { line: CartLineModel }) {
         </ItemDescription>
         <Badge variant="secondary">{line.availableQuantity} available</Badge>
       </ItemContent>
-      <ItemActions className="cart-line-actions">
+      <ItemActions className="grid self-stretch justify-items-end max-[760px]:col-span-full max-[760px]:w-full max-[760px]:grid-cols-[1fr_auto] max-[760px]:items-center max-[760px]:justify-items-start">
         <div
-          className="cart-line-total"
+          className="grid justify-items-end gap-[0.15rem] max-[760px]:col-span-full max-[760px]:justify-items-start [&_span]:text-xs [&_span]:text-muted-foreground"
           aria-label="Line total"
         >
           <span>Total</span>
@@ -124,7 +124,7 @@ export function CartLine({ line }: { line: CartLineModel }) {
           </Button>
           <Input
             aria-label={`${line.name} quantity`}
-            className="cart-quantity"
+            className="w-13 text-center"
             min={1}
             max={99}
             type="number"

@@ -20,7 +20,7 @@ export function SearchPagination({ search, page }: { search: CatalogSearch; page
   const range = visibleRange(search.page, page.items.length, page.totalCount);
 
   return (
-    <div className="search-pagination">
+    <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-5 text-sm text-muted-foreground [&_p]:m-0 [&_[aria-disabled=true]]:opacity-50">
       <p>
         Showing {range.first}–{range.last} of {page.totalCount} products
       </p>

@@ -18,10 +18,10 @@ export default function LabsPage() {
         Each lab is a small control surface over the same implementation paths used by the
         storefront.
       </p>
-      <div className="lab-index">
+      <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-3">
         {labs.map(([name, href, description]) => (
           <Link
-            className="lab-index-item"
+            className="grid gap-2 rounded-2xl border bg-surface p-[1.1rem] text-foreground no-underline transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0.8rem_1.8rem_rgb(var(--shadow)/0.1)] [&_span]:text-muted-foreground"
             href={href}
             key={href}
           >

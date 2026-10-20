@@ -17,7 +17,7 @@ export default function RoutingLabPage() {
           directly or reload it to observe the canonical full-page route.
         </p>
       </header>
-      <div className="lab-controls">
+      <div className="flex flex-wrap gap-3">
         <Link
           className={buttonVariants()}
           href="/search"

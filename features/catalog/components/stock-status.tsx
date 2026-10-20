@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 import type { StockState } from '../types';
 
@@ -11,7 +12,7 @@ const labels: Record<StockState, string> = {
 export function StockStatus({ stock }: { stock: StockState }) {
   return (
     <Badge
-      className={`stock-status stock-status-${stock}`}
+      className={cn(stock === 'sold-out' ? 'text-muted-foreground' : 'text-signal')}
       variant={stock === 'sold-out' ? 'destructive' : 'secondary'}
     >
       {labels[stock]}

@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
         disabled={preview || product.stock === 'sold-out'}
         productId={product.id}
       />
-      <div className="product-regions">
+      <div className="grid gap-4">
         <RegionError title="Reviews">
           <Suspense fallback={<RegionSkeleton title="Loading reviews" />}>
             <ProductReviews productId={product.id} />
