@@ -1,7 +1,7 @@
 'use server';
 
 import { eq } from 'drizzle-orm';
-import { refresh } from 'next/cache';
+import { redirect } from 'next/navigation';
 
 import { writeSession } from '@/lib/auth/session';
 import { db } from '@/lib/db/client';
@@ -17,5 +17,5 @@ export async function selectDemoUserAction(formData: FormData) {
     return;
   }
   await writeSession(user.id);
-  refresh();
+  redirect(slug === 'admin' ? '/studio' : '/account');
 }
