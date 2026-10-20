@@ -42,5 +42,7 @@ yarn-error.log*
 next-env.d.ts
 
 # temporary planning artifacts
+/docs/plans/
+/docs/specs/
 /docs/superpowers/
 .superpowers/

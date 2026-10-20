@@ -7,13 +7,16 @@ Northstar is a production-shaped Next.js 16 commerce application for studying fr
 - `app/(storefront)` composes public catalog, search, product, cart, and checkout routes.
 - `app/(account)` proves authenticated layouts, parallel slots, and owned-order access.
 - `app/(studio)` is the admin mutation surface.
-- `features/*` owns domain repositories, actions, render models, and UI.
+- `features/*` owns domain repositories, actions, contracts, query clients, and shared domain UI.
 - `lib/db` owns Drizzle schema, client, migrations, and development seed.
 - `lib/observability` owns request correlation, structured logs, readiness, and bounded runtime events.
 - `app/labs` exposes executable evidence from the production paths instead of duplicate demos.
 - `components/ui` contains direct shadcn React Aria primitives; reusable product compositions live in named component folders and route-specific UI lives beside its page in `_components`.
 
-See [architecture](docs/architecture.md), [data and cache ownership](docs/data-and-cache-ownership.md), and [lab authoring](docs/labs/authoring.md).
+Start with the [documentation index](docs/README.md), then see
+[architecture](docs/architecture.md),
+[data and cache ownership](docs/data-and-cache-ownership.md), and the
+[service guides](docs/services/README.md).
 
 ## Prerequisites
 
