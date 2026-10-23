@@ -10,7 +10,7 @@ import { SearchPageSkeleton } from './_components/search-page-skeleton';
 export default function SearchPage({ searchParams }: PageProps<'/search'>) {
   return (
     <main className="page-content">
-      <header className="page-intro relative isolate [&>:not([aria-hidden=true])]:relative [&>:not([aria-hidden=true])]:z-1 forced-colors:[&_[aria-hidden=true]]:hidden">
+      <header className="page-intro relative isolate w-full max-w-none [&>:not([aria-hidden=true])]:relative [&>:not([aria-hidden=true])]:z-1 [&>:not([aria-hidden=true])]:max-w-[47rem] forced-colors:[&_[aria-hidden=true]]:hidden">
         <HeroHalo />
         <p className="eyebrow">Catalog search</p>
         <h1>Find the tools that fit your workspace.</h1>

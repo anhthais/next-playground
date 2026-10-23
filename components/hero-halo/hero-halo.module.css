@@ -1,19 +1,48 @@
 .halo {
   position: absolute;
-  inset: -3rem auto auto 10%;
+  top: -8rem;
+  bottom: -8rem;
+  left: min(-1rem, calc(24rem - 50vw));
+  right: min(-1rem, calc(24rem - 50vw));
   z-index: 0;
-  width: min(35rem, 85vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--hero-halo) 0%, transparent 68%);
+  overflow: hidden;
   pointer-events: none;
-  transition: transform 120ms ease-out;
-  will-change: transform;
+}
+
+.particle {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--particle-color, var(--accent)) 55%, var(--canvas));
+  box-shadow: 0 0 5px color-mix(in srgb, var(--particle-color, var(--accent)) 50%, transparent);
+  opacity: var(--particle-opacity, 0.45);
+  translate: var(--push-x, 0px) var(--push-y, 0px);
+  transition: translate 1.5s cubic-bezier(0.18, 0.72, 0.25, 1);
+  animation-name: particle-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes particle-flow {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.45);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--flow-x), var(--flow-y), 0);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .halo {
+  .particle {
+    animation: none;
     transition: none;
-    will-change: auto;
   }
 }

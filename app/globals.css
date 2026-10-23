@@ -23,7 +23,6 @@ html[data-theme='light'] {
   --acrylic-surface: rgb(255 255 255 / 0.82);
   --canvas-glow-a: rgb(91 116 224 / 0.085);
   --canvas-glow-b: rgb(73 161 150 / 0.055);
-  --hero-halo: rgb(104 123 226 / 0.12);
   --destructive: #ad432b;
   color-scheme: light;
 }
@@ -46,7 +45,6 @@ html[data-theme='dark'] {
   --acrylic-surface: rgb(30 34 39 / 0.84);
   --canvas-glow-a: rgb(95 113 230 / 0.11);
   --canvas-glow-b: rgb(56 139 139 / 0.075);
-  --hero-halo: rgb(120 139 246 / 0.11);
   --destructive: #ff9a86;
   color-scheme: dark;
 }

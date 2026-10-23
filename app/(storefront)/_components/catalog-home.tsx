@@ -18,7 +18,7 @@ export async function CatalogHome({
 
   return (
     <main className="page-content">
-      <section className="page-intro relative isolate [&>:not([aria-hidden=true])]:relative [&>:not([aria-hidden=true])]:z-1 forced-colors:[&_[aria-hidden=true]]:hidden">
+      <section className="page-intro relative isolate w-full max-w-none [&>:not([aria-hidden=true])]:relative [&>:not([aria-hidden=true])]:z-1 [&>:not([aria-hidden=true])]:max-w-[47rem] forced-colors:[&_[aria-hidden=true]]:hidden">
         {accessCode === 'admin-required' ? (
           <p
             className="status-message"
