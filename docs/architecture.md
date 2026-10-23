@@ -4,7 +4,7 @@ Northstar uses Server Components by default. Route files compose features; domai
 
 ## Request lifecycle
 
-`proxy.ts` validates or generates a bounded request id, forwards it to the application, and returns it to the caller. Server Actions, Route Handlers, structured logs, mutation receipts, runtime events, and operations labs reuse that correlation id. `instrumentation.ts` records process registration and framework-captured server errors. `instrumentation-client.ts` sends a small allowlisted navigation envelope without blocking hydration.
+`proxy.ts` validates or generates a bounded request id, forwards it to the application, and returns it to the caller. Server Actions, Route Handlers, structured logs, mutation receipts, and runtime events reuse that correlation id. `instrumentation.ts` records process registration and framework-captured server errors. `instrumentation-client.ts` sends a small allowlisted navigation envelope without blocking hydration.
 
 ## Rendering and routing
 
@@ -20,4 +20,4 @@ Session cookies carry identity only; the DAL reads the current role from Postgre
 
 ## Operations
 
-Liveness has no database query. Readiness executes a bounded PostgreSQL probe. Non-critical telemetry uses `after()` and cannot change product outcomes. The standalone image starts one non-root Next process; database migration is a separate release operation. Process-local cache behavior is suitable for this single-instance lab, not an unmodified horizontal production deployment.
+Liveness has no database query. Readiness executes a bounded PostgreSQL probe. Non-critical telemetry uses `after()` and cannot change product outcomes. The standalone image starts one non-root Next process; database migration is a separate release operation. Process-local cache behavior is suitable for this single-instance deployment, not an unmodified horizontal production deployment.

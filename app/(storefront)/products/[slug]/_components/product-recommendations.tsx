@@ -1,6 +1,5 @@
 import { getRecommendations } from '@/features/catalog/cache';
 import { ProductGrid } from '@/features/catalog/components/product-grid';
-import { applyLabScenario, readLabScenario } from '@/lib/labs/scenario';
 
 export async function ProductRecommendations({
   productId,
@@ -9,8 +8,6 @@ export async function ProductRecommendations({
   productId: string;
   categoryId: string;
 }) {
-  const scenario = await readLabScenario();
-  await applyLabScenario('recommendations', scenario);
   const products = await getRecommendations(productId, categoryId);
 
   return (

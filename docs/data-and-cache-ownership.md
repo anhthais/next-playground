@@ -6,7 +6,6 @@
 - `features/cart`, `features/checkout`, and `features/studio` own their transactions and mutation receipts.
 - `features/orders` enforces order ownership at query time.
 - `features/webhooks` owns external event validation and idempotency.
-- `features/labs` reads bounded evidence but does not duplicate product writes.
 
 All database modules are server-only. Route and component code must not issue ad hoc SQL.
 
@@ -22,6 +21,6 @@ Zustand owns shared interface state for the adaptive header and mobile navigatio
 
 ## Evidence and retention
 
-Mutation receipts store hashes and safe metadata, never raw form values. Runtime events accept only enumerated kinds and metadata keys and expire after seven days. Lab scenario cookies are read only when `LABS_ENABLED=1`; persisted operations evidence additionally requires an admin viewer.
+Mutation receipts store hashes and safe metadata, never raw form values. Runtime events accept only enumerated kinds and metadata keys and expire after seven days.
 
 The default cache is local to each Next process. Multi-instance deployment requires a shared cache handler and coordinated invalidation, which are outside this repository.

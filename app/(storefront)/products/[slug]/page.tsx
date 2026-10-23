@@ -10,7 +10,6 @@ import { RegionError } from '@/components/region-error/region-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getPublishedProductBySlug, listPublishedProductSlugs } from '@/features/catalog/cache';
 import { buildProductMetadata } from '@/features/catalog/metadata';
-import { RoutingProbe } from '@/features/labs/components/routing-probe';
 import { serverEnv } from '@/lib/env/server';
 
 import { AddToCartForm } from './_components/add-to-cart-form';
@@ -47,17 +46,6 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
         canonicalBase={new URL(serverEnv.APP_URL)}
         product={product}
       />
-      <Suspense fallback={null}>
-        <RoutingProbe
-          evidence={{
-            dataPolicy: 'public-cached',
-            matchedSlots: [],
-            navigationHint: 'hard',
-            presentation: 'full-page',
-            preview: false,
-          }}
-        />
-      </Suspense>
       <ProductDetail product={product} />
       <AddToCartForm
         disabled={product.stock === 'sold-out'}

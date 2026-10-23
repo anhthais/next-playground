@@ -45,4 +45,5 @@ next-env.d.ts
 /docs/plans/
 /docs/specs/
 /docs/superpowers/
+/docs/verification/
 .superpowers/

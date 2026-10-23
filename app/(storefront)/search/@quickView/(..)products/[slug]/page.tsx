@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { getPublishedProductBySlug } from '@/features/catalog/cache';
-import { RoutingProbe } from '@/features/labs/components/routing-probe';
 
 import { ProductQuickView } from './_components/product-quick-view';
 import { QuickViewDialog } from './_components/quick-view-dialog';
@@ -28,17 +27,6 @@ async function QuickViewContent({ params }: { params: PageProps<'/products/[slug
   return (
     <QuickViewDialog label={`Quick view: ${product.name}`}>
       <ProductQuickView product={product} />
-      <Suspense fallback={null}>
-        <RoutingProbe
-          evidence={{
-            dataPolicy: 'public-cached',
-            matchedSlots: ['quickView'],
-            navigationHint: 'soft-expected',
-            presentation: 'quick-view',
-            preview: false,
-          }}
-        />
-      </Suspense>
     </QuickViewDialog>
   );
 }

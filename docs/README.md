@@ -8,7 +8,6 @@ This documentation describes the current application. Historical implementation 
 - [Data and cache ownership](data-and-cache-ownership.md) defines authoritative state and invalidation policy.
 - [Service guides](services/README.md) describe each product and platform service.
 - [Operations](operations/docker.md) covers release containers, migrations, liveness, and readiness.
-- [Lab authoring](labs/authoring.md) defines evidence and fault-injection rules.
 - [Verification records](verification/final-critical-paths.md) capture observed critical paths.
 
 ## Documentation policy

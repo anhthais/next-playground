@@ -24,9 +24,6 @@ export function navigationDestination(
   if (pathname === '/studio' || pathname.startsWith('/studio/')) {
     return '/studio';
   }
-  // if (pathname === '/labs' || pathname.startsWith('/labs/')) {
-  //   return '/labs';
-  // }
   return null;
 }
 
@@ -36,5 +33,4 @@ export const navigationLinks = [
   { href: '/cart', label: 'Cart' },
   { href: '/account', label: 'Account' },
   { href: '/studio', label: 'Studio' },
-  // { href: '/labs', label: 'Labs' },
 ] as const;

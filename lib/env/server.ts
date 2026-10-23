@@ -16,7 +16,6 @@ const serverEnvSchema = z.object({
       (value) => /^postgres(?:ql)?:\/\//i.test(value),
       'DATABASE_URL must use the postgres:// or postgresql:// protocol.',
     ),
-  LABS_ENABLED: z.string().optional().default('0'),
   SESSION_SECRET: z.string().min(32, 'SESSION_SECRET must be at least 32 characters.'),
 });
 
@@ -25,7 +24,6 @@ const parsedEnvironment = serverEnvSchema.safeParse({
   APP_VERSION: process.env.APP_VERSION,
   CATALOG_WEBHOOK_SECRET: process.env.CATALOG_WEBHOOK_SECRET ?? process.env.SESSION_SECRET,
   DATABASE_URL: process.env.DATABASE_URL,
-  LABS_ENABLED: process.env.LABS_ENABLED,
   SESSION_SECRET: process.env.SESSION_SECRET,
 });
 
@@ -40,6 +38,5 @@ export const serverEnv = {
   APP_VERSION: parsedEnvironment.data.APP_VERSION,
   CATALOG_WEBHOOK_SECRET: parsedEnvironment.data.CATALOG_WEBHOOK_SECRET,
   DATABASE_URL: parsedEnvironment.data.DATABASE_URL,
-  LABS_ENABLED: parsedEnvironment.data.LABS_ENABLED === '1',
   SESSION_SECRET: parsedEnvironment.data.SESSION_SECRET,
 };

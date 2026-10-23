@@ -1,6 +1,6 @@
-# Northstar Commerce Systems Lab
+# Northstar Commerce
 
-Northstar is a production-shaped Next.js 16 commerce application for studying framework behavior through real product flows. The desk-tools storefront is intentionally small; the implementation surface is not. It covers Server Components, Cache Components, streaming, URL search, intercepted and parallel routes, Server Actions, transactional checkout, authorization, metadata, instrumentation, signed webhooks, and standalone Docker operations.
+Northstar is a production-shaped Next.js 16 commerce application. The desk-tools storefront is intentionally small; the implementation surface is not. It covers Server Components, Cache Components, streaming, URL search, intercepted and parallel routes, Server Actions, transactional checkout, authorization, metadata, instrumentation, signed webhooks, and standalone Docker operations.
 
 ## Architecture
 
@@ -10,7 +10,6 @@ Northstar is a production-shaped Next.js 16 commerce application for studying fr
 - `features/*` owns domain repositories, actions, contracts, query clients, and shared domain UI.
 - `lib/db` owns Drizzle schema, client, migrations, and development seed.
 - `lib/observability` owns request correlation, structured logs, readiness, and bounded runtime events.
-- `app/labs` exposes executable evidence from the production paths instead of duplicate demos.
 - `components/ui` contains direct shadcn React Aria primitives; reusable product compositions live in named component folders and route-specific UI lives beside its page in `_components`.
 
 Start with the [documentation index](docs/README.md), then see
@@ -36,21 +35,18 @@ pnpm db:seed
 pnpm dev
 ```
 
-Use the landing-page identity controls to switch between the seeded shopper and admin. The shopper owns cart, checkout, and order flows; the admin owns Studio and persisted operations evidence.
-
-Set `LABS_ENABLED=1` to enable allowlisted failure scenarios and operations evidence. Keep it disabled outside controlled environments.
+Use the landing-page identity controls to switch between the seeded shopper and admin. The shopper owns cart, checkout, and order flows; the admin owns Studio.
 
 ## Main routes
 
-| Route                              | Purpose                                                                 |
-| ---------------------------------- | ----------------------------------------------------------------------- |
-| `/`, `/search`, `/products/[slug]` | Public catalog, URL-owned search, streamed product detail               |
-| `/cart`, `/checkout`, `/orders`    | Persistent cart, transactional checkout, owned orders                   |
-| `/account`                         | Authenticated shell with independent activity and order slots           |
-| `/studio`                          | Admin product and inventory mutation surface                            |
-| `/labs`                            | Rendering, caching, mutations, routing, lifecycle, and runtime evidence |
-| `/api/health`, `/api/ready`        | Liveness and PostgreSQL readiness                                       |
-| `/api/webhooks/catalog`            | Raw-body signed catalog invalidation webhook                            |
+| Route                              | Purpose                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| `/`, `/search`, `/products/[slug]` | Public catalog, URL-owned search, streamed product detail     |
+| `/cart`, `/checkout`, `/orders`    | Persistent cart, transactional checkout, owned orders         |
+| `/account`                         | Authenticated shell with independent activity and order slots |
+| `/studio`                          | Admin product and inventory mutation surface                  |
+| `/api/health`, `/api/ready`        | Liveness and PostgreSQL readiness                             |
+| `/api/webhooks/catalog`            | Raw-body signed catalog invalidation webhook                  |
 
 ## Database lifecycle
 
